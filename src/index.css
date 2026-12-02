@@ -59,6 +59,18 @@ a {
   margin-inline: auto;
 }
 
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--violet), var(--sky), var(--pink));
+  transform-origin: 0 50%;
+}
+
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
@@ -70,9 +82,39 @@ a {
   overflow: hidden;
 }
 
+.hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(720px 420px at 28% 38%, rgba(139, 124, 246, 0.3), transparent 70%),
+    radial-gradient(640px 400px at 74% 64%, rgba(56, 189, 248, 0.22), transparent 70%),
+    var(--bg-2);
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  filter: saturate(1.15);
+}
+
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 65% at 50% 46%, transparent 40%, rgba(7, 5, 16, 0.55) 100%),
+    linear-gradient(180deg, rgba(7, 5, 16, 0.6), rgba(7, 5, 16, 0.32) 42%, rgba(7, 5, 16, 0.82));
+}
+
 .hero-canvas {
   position: absolute;
   inset: 0;
+  z-index: 1;
 }
 
 .hero-canvas-fallback {
@@ -97,7 +139,7 @@ a {
 
 .hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   padding: 6rem 1.25rem 5rem;
   pointer-events: none;
 }
@@ -127,6 +169,19 @@ a {
   margin: 1.1rem 0 0.4rem;
 }
 
+.h1-char {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.h1-char > span {
+  display: inline-block;
+  will-change: transform;
+}
+
 .gradient-text {
   background: linear-gradient(100deg, #a78bfa, #38bdf8, #f472b6, #fbbf24, #a78bfa);
   background-size: 260% 100%;
@@ -153,6 +208,10 @@ a {
   max-width: 620px;
   color: var(--muted);
   font-size: clamp(0.92rem, 2.4vw, 1.02rem);
+}
+
+.magnetic {
+  display: inline-block;
 }
 
 .hero-cta {
@@ -259,6 +318,15 @@ section.block {
   margin-top: 0.7rem;
 }
 
+.section-underline {
+  width: 68px;
+  height: 3px;
+  margin: 1rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--violet), var(--sky), var(--pink));
+  transform-origin: 50% 50%;
+}
+
 .wave {
   display: block;
   width: 100%;
@@ -282,6 +350,27 @@ section.block {
   transform-style: preserve-3d;
   transition: border-color 0.3s ease, background 0.3s ease;
   will-change: transform;
+  position: relative;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(139, 124, 246, 0.22),
+    rgba(56, 189, 248, 0.08) 45%,
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.card:hover::after {
+  opacity: 1;
 }
 
 .card:hover {
@@ -407,6 +496,64 @@ section.block {
   font-size: 0.95rem;
 }
 
+/* ---------- Video band ---------- */
+.video-band {
+  position: relative;
+  height: clamp(240px, 42vh, 380px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(700px 320px at 30% 50%, rgba(139, 124, 246, 0.32), transparent 70%),
+    radial-gradient(620px 300px at 72% 55%, rgba(56, 189, 248, 0.24), transparent 70%),
+    var(--bg-2);
+  border-block: 1px solid var(--border);
+}
+
+.video-band-media {
+  position: absolute;
+  inset: -16% 0;
+}
+
+.video-band-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+  filter: saturate(1.15);
+}
+
+.video-band-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 85% 90% at 50% 50%, transparent 35%, rgba(7, 5, 16, 0.5) 100%),
+    linear-gradient(180deg, rgba(7, 5, 16, 0.72), rgba(7, 5, 16, 0.28) 50%, rgba(7, 5, 16, 0.72));
+}
+
+.video-band-text {
+  position: relative;
+  z-index: 1;
+  padding: 0 1.25rem;
+}
+
+.video-band-main {
+  font-size: clamp(1.35rem, 4.4vw, 2.3rem);
+  font-weight: 800;
+  color: var(--text-h);
+  letter-spacing: 0.02em;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.55);
+}
+
+.video-band-sub {
+  margin-top: 0.7rem;
+  color: var(--text);
+  font-size: clamp(0.88rem, 2.4vw, 1rem);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+
 /* ---------- Footer ---------- */
 footer {
   border-top: 1px solid var(--border);
@@ -457,5 +604,9 @@ footer .stack span {
 
   html {
     scroll-behavior: auto;
+  }
+
+  video {
+    display: none;
   }
 }

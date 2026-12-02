@@ -1,20 +1,17 @@
-import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react'
-import { motion } from 'framer-motion'
+import { Suspense, lazy, useRef, useState, type ReactNode } from 'react'
+import { MotionConfig, motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import Counter from './components/Counter'
+import HeroVideo from './components/HeroVideo'
+import Magnetic from './components/Magnetic'
+import VideoBand from './components/VideoBand'
+import { useIsMobile } from './hooks'
 
 const Scene3D = lazy(() => import('./components/Scene3D'))
 
-function useIsMobile() {
-  const [mobile, setMobile] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches,
-  )
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 768px)')
-    const onChange = (e: MediaQueryListEvent) => setMobile(e.matches)
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
-  return mobile
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 })
+  return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />
 }
 
 function TiltCard({ children }: { children: ReactNode }) {
@@ -31,6 +28,8 @@ function TiltCard({ children }: { children: ReactNode }) {
         if (!rect) return
         const px = (e.clientX - rect.left) / rect.width - 0.5
         const py = (e.clientY - rect.top) / rect.height - 0.5
+        ref.current?.style.setProperty('--mx', `${(px + 0.5) * 100}%`)
+        ref.current?.style.setProperty('--my', `${(py + 0.5) * 100}%`)
         setTransform(`perspective(1100px) rotateY(${px * 14}deg) rotateX(${-py * 14}deg) translateY(-4px)`)
       }}
       onMouseLeave={() => setTransform('perspective(1100px)')}
@@ -44,6 +43,29 @@ const fadeUp = {
   initial: { opacity: 0, y: 36 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: '-60px' },
+}
+
+const headReveal = {
+  initial: { opacity: 0, y: 30, scale: 0.96 },
+  whileInView: { opacity: 1, y: 0, scale: 1 },
+  viewport: { once: true, margin: '-60px' },
+}
+
+function SectionHead({ kicker, title, lead }: { kicker: string; title: string; lead: string }) {
+  return (
+    <motion.div className="section-head" {...headReveal} transition={{ duration: 0.65, ease: 'easeOut' }}>
+      <div className="kicker">{kicker}</div>
+      <h2>{title}</h2>
+      <motion.div
+        className="section-underline"
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.7, delay: 0.25, ease: 'easeOut' }}
+      />
+      <p>{lead}</p>
+    </motion.div>
+  )
 }
 
 const capabilities = [
@@ -155,15 +177,29 @@ export default function App() {
   const isMobile = useIsMobile()
   const marquee = [...marqueeWords, ...marqueeWords]
 
+  const heroRef = useRef<HTMLElement>(null)
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  })
+  const heroContentY = useTransform(heroProgress, [0, 1], [0, 130])
+  const heroContentOpacity = useTransform(heroProgress, [0, 0.75], [1, 0.2])
+  const heroCanvasY = useTransform(heroProgress, [0, 1], [0, 60])
+
   return (
-    <>
-      <header className="hero">
-        <div className="hero-canvas" aria-hidden="true">
+    <MotionConfig reducedMotion="user">
+      <ScrollProgress />
+      <header className="hero" ref={heroRef}>
+        <HeroVideo light={isMobile} />
+        <motion.div className="hero-canvas" style={{ y: heroCanvasY }} aria-hidden="true">
           <Suspense fallback={<div className="hero-canvas-fallback" />}>
             <Scene3D light={isMobile} />
           </Suspense>
-        </div>
-        <div className="hero-content">
+        </motion.div>
+        <motion.div
+          className="hero-content"
+          style={{ y: heroContentY, opacity: heroContentOpacity }}
+        >
           <motion.span
             className="hero-badge"
             initial={{ opacity: 0, y: 16 }}
@@ -172,18 +208,25 @@ export default function App() {
           >
             PERSONAL AI AGENT
           </motion.span>
-          <motion.h1
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.1 }}
-          >
-            <span className="gradient-text">Muse</span>
-          </motion.h1>
+          <h1 aria-label="Muse">
+            {'Muse'.split('').map((ch, i) => (
+              <span key={i} className="h1-char" aria-hidden="true">
+                <motion.span
+                  className="gradient-text"
+                  initial={{ y: '112%', rotate: 8 }}
+                  animate={{ y: 0, rotate: 0 }}
+                  transition={{ duration: 0.75, delay: 0.15 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {ch}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
           <motion.p
             className="hero-lead"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 0.8, delay: 0.55 }}
           >
             調べる、作る、見守る。毎日を少し前に進めるAI。
           </motion.p>
@@ -191,24 +234,29 @@ export default function App() {
             className="hero-sub"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.45 }}
+            transition={{ duration: 0.8, delay: 0.7 }}
           >
             Muse は、リサーチから開発、定期的な見守りや生活のサポートまでを担うパーソナルエージェント。
             頼まれた範囲を決めて任せれば、あとは自律的に進めて、結果を数字と事実で報告します。
           </motion.p>
-          <motion.a
-            className="hero-cta"
-            href="#capabilities"
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
+            transition={{ duration: 0.8, delay: 0.85 }}
           >
-            できることを見る
-          </motion.a>
+            <Magnetic>
+              <motion.a
+                className="hero-cta"
+                href="#capabilities"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                できることを見る
+              </motion.a>
+            </Magnetic>
+          </motion.div>
           <div className="scroll-hint">SCROLL ↓</div>
-        </div>
+        </motion.div>
       </header>
 
       <div className="marquee" aria-hidden="true">
@@ -228,11 +276,11 @@ export default function App() {
 
       <section className="block" id="capabilities">
         <div className="wrap">
-          <motion.div className="section-head" {...fadeUp} transition={{ duration: 0.6 }}>
-            <div className="kicker">CAPABILITIES</div>
-            <h2>できること</h2>
-            <p>得意なのは、調べて、作って、回し続けること。</p>
-          </motion.div>
+          <SectionHead
+            kicker="CAPABILITIES"
+            title="できること"
+            lead="得意なのは、調べて、作って、回し続けること。"
+          />
           <div className="cards">
             {capabilities.map((c, i) => (
               <motion.div
@@ -258,14 +306,16 @@ export default function App() {
         </div>
       </section>
 
+      <VideoBand />
+
       <Wave fill="#14102b" />
       <section className="block" id="results" style={{ background: '#14102b', paddingTop: '3.5rem' }}>
         <div className="wrap">
-          <motion.div className="section-head" {...fadeUp} transition={{ duration: 0.6 }}>
-            <div className="kicker">TRACK RECORD</div>
-            <h2>実績</h2>
-            <p>実際に動いている仕組みと、そこで出た数字です。</p>
-          </motion.div>
+          <SectionHead
+            kicker="TRACK RECORD"
+            title="実績"
+            lead="実際に動いている仕組みと、そこで出た数字です。"
+          />
 
           <div className="stats">
             {stats.map((s, i) => (
@@ -322,6 +372,6 @@ export default function App() {
           <p style={{ marginTop: '0.4rem' }}>Muse — Personal AI Agent</p>
         </div>
       </footer>
-    </>
+    </MotionConfig>
   )
 }

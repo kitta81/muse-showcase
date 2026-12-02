@@ -13,3 +13,15 @@
 - [x] GitHub へ push（初期コミット。空リポジトリのため contents API で main を作成してから gh_push_files で送信）
 - [x] CI のビルド失敗を修正（setupTests のスタブが TS の erasableSyntaxOnly に抵触していた）
 - [ ] Pages 有効化（リポジトリ設定側、後処理）
+
+## 2026-12-03 パワーアップ（動画＋アニメーション追加）
+- [x] 生成済みループ動画 `public/media/hero-loop.mp4`（1280x720 / 10秒 / 約1.1MB）を配置
+- [x] Hero 背景に動画レイヤーを追加（3Dシーンの奥に配置し、グラデーションオーバーレイで可読性を確保。モバイルは preload="metadata"、prefers-reduced-motion では動画を出さずグラデーションにフォールバック）
+- [x] セクション間の動画バンドを追加（同じ動画をスクロール連動パララックスで背景に使用。モバイル／reduced-motion ではグラデーション表示）
+- [x] スクロールプログレスバー（画面上部、spring 連動）
+- [x] スクロール連動パララックス（Hero のコンテンツと3Dキャンバスがスクロールでずれてフェード）
+- [x] Hero 見出し「Muse」を文字単位の出現アニメーションに変更
+- [x] CTA ボタンにマグネティックホバー、能力カードにカーソル追従グロー＋従来の3Dチルト
+- [x] セクション見出しにスケール＋スライドの出現アニメーションとグラデーションの下線アニメーション
+- [x] MotionConfig の reducedMotion="user" で reduced-motion 時は framer-motion の transform アニメーションも抑制
+- [x] テスト追加（Hero動画・プログレスバー・動画バンドの存在確認）→ テスト4件パス、ビルド成功

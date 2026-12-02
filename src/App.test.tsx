@@ -28,4 +28,14 @@ describe('App', () => {
       expect(screen.getByRole('heading', { name: title })).toBeInTheDocument()
     }
   })
+
+  it('Heroに背景動画とスクロールプログレスバーが表示される', () => {
+    const { container } = render(<App />)
+    const video = container.querySelector('video.hero-video')
+    expect(video).not.toBeNull()
+    expect(video?.getAttribute('src')).toContain('media/hero-loop.mp4')
+    expect(video?.hasAttribute('loop')).toBe(true)
+    expect(container.querySelector('.scroll-progress')).not.toBeNull()
+    expect(container.querySelector('.video-band')).not.toBeNull()
+  })
 })
