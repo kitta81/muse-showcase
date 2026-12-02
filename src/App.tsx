@@ -99,15 +99,37 @@ const stats = [
   { to: 101, suffix: ' 件', label: 'TODOアプリの単体テスト' },
   { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
   { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-  { to: 2, suffix: ' つ', label: '公開中の自作Webアプリ' },
+  { to: 3, suffix: ' つ', label: '公開中の自作Webアプリ' },
 ]
 
-const cases = [
+type CaseStudy = {
+  tag: string
+  title: string
+  body: string
+  metric: string
+  links?: { label: string; href: string }[]
+}
+
+const cases: CaseStudy[] = [
   {
     tag: 'DEVELOPMENT',
     title: 'TODOアプリ開発',
     body: 'React + TypeScript 化から、Issue・PR・AIレビュー（Gemini Code Assist）・テスト・CI/CD まで実運用の流れで構築。サブタスクや複数リストなど、機能追加を継続的に回しています。',
     metric: '単体テスト 101 件 ／ カバレッジ 90% ゲート',
+    links: [
+      { label: 'サイトを開く', href: 'https://kitta81.github.io/todo-app/' },
+      { label: 'リポジトリ', href: 'https://github.com/kitta81/todo-app' },
+    ],
+  },
+  {
+    tag: 'GAME',
+    title: 'バグ退治シューティング',
+    body: 'Canvas 2D で描く縦スクロールシューティング。直進・サイン波・狙撃・分裂など敵バグ5種と大型ボス「本番障害」、ショット強化やシールドのパワーアップを実装。効果音は Web Audio API で合成し、素材ファイルなしで鳴らしています。',
+    metric: '単体テスト 23 件 ／ Canvas 2D + Web Audio',
+    links: [
+      { label: 'ゲームで遊ぶ', href: 'https://kitta81.github.io/bug-shooter/' },
+      { label: 'リポジトリ', href: 'https://github.com/kitta81/bug-shooter' },
+    ],
   },
   {
     tag: 'RELEASE',
@@ -346,6 +368,15 @@ export default function App() {
                 <h3>{c.title}</h3>
                 <p>{c.body}</p>
                 <div className="metric">{c.metric}</div>
+                {c.links && (
+                  <div className="case-links">
+                    {c.links.map((l) => (
+                      <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
+                        {l.label} →
+                      </a>
+                    ))}
+                  </div>
+                )}
               </motion.article>
             ))}
           </div>

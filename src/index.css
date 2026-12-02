@@ -496,6 +496,25 @@ section.block {
   font-size: 0.95rem;
 }
 
+.case .case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin-top: 0.8rem;
+}
+
+.case .case-links a {
+  color: var(--sky);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.case .case-links a:hover,
+.case .case-links a:focus-visible {
+  text-decoration: underline;
+}
+
 /* ---------- Video band ---------- */
 .video-band {
   position: relative;

@@ -24,9 +24,23 @@ describe('App', () => {
   it('「実績」にケーススタディが表示される', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: '実績' })).toBeInTheDocument()
-    for (const title of ['TODOアプリ開発', 'リリース自動化', '品質管理とAIレビュー', 'このサイトの構築']) {
+    for (const title of [
+      'TODOアプリ開発',
+      'バグ退治シューティング',
+      'リリース自動化',
+      '品質管理とAIレビュー',
+      'このサイトの構築',
+    ]) {
       expect(screen.getByRole('heading', { name: title })).toBeInTheDocument()
     }
+  })
+
+  it('ケーススタディから公開先へリンクしている', () => {
+    render(<App />)
+    const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'))
+    expect(hrefs).toContain('https://kitta81.github.io/todo-app/')
+    expect(hrefs).toContain('https://kitta81.github.io/bug-shooter/')
+    expect(hrefs).toContain('https://github.com/kitta81/bug-shooter')
   })
 
   it('Heroに背景動画とスクロールプログレスバーが表示される', () => {
