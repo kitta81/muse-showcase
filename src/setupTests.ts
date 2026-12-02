@@ -20,9 +20,12 @@ class IntersectionObserverStub {
   readonly root = null
   readonly rootMargin = ''
   readonly thresholds: number[] = []
-  constructor(private callback: IntersectionObserverCallback) {}
+  private cb: IntersectionObserverCallback
+  constructor(cb: IntersectionObserverCallback) {
+    this.cb = cb
+  }
   observe(target: Element) {
-    this.callback(
+    this.cb(
       [{ isIntersecting: true, target } as IntersectionObserverEntry],
       this as unknown as IntersectionObserver,
     )
@@ -33,6 +36,4 @@ class IntersectionObserverStub {
     return []
   }
 }
-if (!('IntersectionObserver' in window)) {
-  window.IntersectionObserver = IntersectionObserverStub as unknown as typeof IntersectionObserver
-}
+window.IntersectionObserver = IntersectionObserverStub as unknown as typeof IntersectionObserver

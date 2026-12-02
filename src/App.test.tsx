@@ -24,7 +24,7 @@ describe('App', () => {
   it('「実績」にケーススタディが表示される', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: '実績' })).toBeInTheDocument()
-    for (const title of ['TODOアプリ開発', '歩行進捗トラッカー', 'レシートOCR台帳', 'ANAセールの見守り']) {
+    for (const title of ['TODOアプリ開発', 'リリース自動化', '品質管理とAIレビュー', 'このサイトの構築']) {
       expect(screen.getByRole('heading', { name: title })).toBeInTheDocument()
     }
   })
