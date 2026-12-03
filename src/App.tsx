@@ -96,7 +96,7 @@ const capabilities = [
 ]
 
 const stats = [
-  { to: 186, suffix: ' 件', label: 'TODOアプリの単体テスト' },
+  { to: 196, suffix: ' 件', label: 'TODOアプリの単体テスト' },
   { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
   { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
   { to: 4, suffix: ' つ', label: '公開中の自作Webアプリ' },
@@ -115,7 +115,7 @@ const cases: CaseStudy[] = [
     tag: 'DEVELOPMENT',
     title: 'TODOアプリ開発',
     body: 'React + TypeScript 化から、Issue・PR・AIレビュー（Gemini Code Assist）・テスト・CI/CD まで実運用の流れで構築。サブタスクや複数リストなど、機能追加を継続的に回しています。最新版 v0.6.0 ではバックエンドを導入し、Supabase（PostgreSQL + RLS）と Google ログインを追加。ログインするとアカウント単位でクラウド同期し、未ログイン時は localStorage のみで動作します。あわせて App.tsx を domain / hooks / components へ分割する大規模リファクタも実施しました。',
-    metric: '単体テスト 186 件 ／ カバレッジ 90% ゲート',
+    metric: '単体テスト 196 件 ／ カバレッジ 90% ゲート',
     links: [
       { label: 'サイトを開く', href: 'https://kitta81.github.io/todo-app/' },
       { label: 'リポジトリ', href: 'https://github.com/kitta81/todo-app' },
@@ -124,8 +124,8 @@ const cases: CaseStudy[] = [
   {
     tag: 'DASHBOARD',
     title: 'TODOアプリ開発ダッシュボード',
-    body: 'TODOアプリ（kitta81/todo-app）の開発状況を GitHub API から取得して可視化するダッシュボード。最新バージョン、総リリース数、累計マージPR数、クローズ済みIssue数、CI成功率、CI平均所要時間の KPI に加え、週ごとのマージPR数グラフ、CI実行結果の推移、リリースのタイムライン、最近のPR一覧を表示します。データはブラウザから API を取得し、localStorage にキャッシュして表示します。',
-    metric: '単体テスト 19 件 ／ GitHub API + Mantine',
+    body: 'TODOアプリ（kitta81/todo-app）の開発状況を GitHub API から取得して可視化するダッシュボード。最新バージョン、総リリース数、累計マージPR数、クローズ済みIssue数、CI成功率、CI平均所要時間の KPI に加え、週ごとのマージPR数グラフ、CI実行結果の推移、リリースのタイムライン、最近のPR一覧を表示します。さらに、PRの平均リードタイムやIssueの平均クローズ日数といったリードタイム系の指標、PRサイズとレビューコメント数、テスト数・カバレッジの推移グラフも表示します。データはブラウザから API を取得し、localStorage にキャッシュして表示します。',
+    metric: '単体テスト 33 件 ／ GitHub API + Mantine',
     links: [
       { label: 'サイトを開く', href: 'https://kitta81.github.io/todo-dev-dashboard/' },
       { label: 'リポジトリ', href: 'https://github.com/kitta81/todo-dev-dashboard' },
