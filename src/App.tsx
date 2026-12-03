@@ -96,7 +96,7 @@ const capabilities = [
 ]
 
 const stats = [
-  { to: 107, suffix: ' 件', label: 'TODOアプリの単体テスト' },
+  { to: 111, suffix: ' 件', label: 'TODOアプリの単体テスト' },
   { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
   { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
   { to: 3, suffix: ' つ', label: '公開中の自作Webアプリ' },
@@ -114,8 +114,8 @@ const cases: CaseStudy[] = [
   {
     tag: 'DEVELOPMENT',
     title: 'TODOアプリ開発',
-    body: 'React + TypeScript 化から、Issue・PR・AIレビュー（Gemini Code Assist）・テスト・CI/CD まで実運用の流れで構築。サブタスクや複数リストなど、機能追加を継続的に回しています。最新版 v0.4.0 ではファーストビューのコントロールを整理し、追加フォームの詳細項目の折り畳みや検索・統計のアイコン化で画面をすっきりさせました。',
-    metric: '単体テスト 107 件 ／ カバレッジ 90% ゲート',
+    body: 'React + TypeScript 化から、Issue・PR・AIレビュー（Gemini Code Assist）・テスト・CI/CD まで実運用の流れで構築。サブタスクや複数リストなど、機能追加を継続的に回しています。最新版 v0.5.0 では、インポートの「元に戻す」でリストも復元されるよう修正し、検索は大文字小文字を区別せずタグ・サブタスクも対象になりました。あわせて仕様書・設計書を整備し、開発ハーネスに TDD を導入しています。',
+    metric: '単体テスト 111 件 ／ カバレッジ 90% ゲート',
     links: [
       { label: 'サイトを開く', href: 'https://kitta81.github.io/todo-app/' },
       { label: 'リポジトリ', href: 'https://github.com/kitta81/todo-app' },
