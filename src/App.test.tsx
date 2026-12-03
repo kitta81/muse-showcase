@@ -26,6 +26,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: '実績' })).toBeInTheDocument()
     for (const title of [
       'TODOアプリ開発',
+      'TODOアプリ開発ダッシュボード',
       'バグ退治シューティング',
       'リリース自動化',
       '品質管理とAIレビュー',
@@ -39,6 +40,8 @@ describe('App', () => {
     render(<App />)
     const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'))
     expect(hrefs).toContain('https://kitta81.github.io/todo-app/')
+    expect(hrefs).toContain('https://kitta81.github.io/todo-dev-dashboard/')
+    expect(hrefs).toContain('https://github.com/kitta81/todo-dev-dashboard')
     expect(hrefs).toContain('https://kitta81.github.io/bug-shooter/')
     expect(hrefs).toContain('https://github.com/kitta81/bug-shooter')
   })

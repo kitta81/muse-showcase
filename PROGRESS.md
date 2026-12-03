@@ -47,3 +47,9 @@
 - [x] 数字カウンター「TODOアプリの単体テスト」を 111 件 → 186 件に更新
 - [x] TODOアプリのケーススタディ metric を「単体テスト 186 件」に更新
 - [x] ケーススタディ本文を v0.6.0 の内容に差し替え（バックエンド導入: Supabase（PostgreSQL + RLS）と Google ログインでアカウント単位のクラウド同期、未ログイン時は localStorage のみで動作。あわせて App.tsx の domain / hooks / components 分割リファクタに言及）
+
+## 2026-12-04 実績に「TODOアプリ開発ダッシュボード」を追加
+- [x] ケーススタディに新プロジェクト「TODOアプリ開発ダッシュボード」を追加（kitta81/todo-app の開発状況を GitHub API から取得して可視化: KPI（最新バージョン、総リリース数、累計マージPR数、クローズ済みIssue数、CI成功率、CI平均所要時間）、週ごとのマージPR数グラフ、CI実行結果の推移、リリースタイムライン、最近のPR一覧。React + Vite + TypeScript + Mantine、単体テスト19件、localStorage キャッシュ付き）
+- [x] ケースにリンク対応（公開サイト https://kitta81.github.io/todo-dev-dashboard/ とリポジトリ https://github.com/kitta81/todo-dev-dashboard）
+- [x] 数字カウンター「公開中の自作Webアプリ」を 3 → 4 に更新（TODOアプリ／このサイト／バグ退治シューティング／TODOアプリ開発ダッシュボード）
+- [x] テストに新ケースとリンクの確認を追加 → テスト5件パス、ビルド成功

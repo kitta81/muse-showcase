@@ -99,7 +99,7 @@ const stats = [
   { to: 186, suffix: ' 件', label: 'TODOアプリの単体テスト' },
   { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
   { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-  { to: 3, suffix: ' つ', label: '公開中の自作Webアプリ' },
+  { to: 4, suffix: ' つ', label: '公開中の自作Webアプリ' },
 ]
 
 type CaseStudy = {
@@ -119,6 +119,16 @@ const cases: CaseStudy[] = [
     links: [
       { label: 'サイトを開く', href: 'https://kitta81.github.io/todo-app/' },
       { label: 'リポジトリ', href: 'https://github.com/kitta81/todo-app' },
+    ],
+  },
+  {
+    tag: 'DASHBOARD',
+    title: 'TODOアプリ開発ダッシュボード',
+    body: 'TODOアプリ（kitta81/todo-app）の開発状況を GitHub API から取得して可視化するダッシュボード。最新バージョン、総リリース数、累計マージPR数、クローズ済みIssue数、CI成功率、CI平均所要時間の KPI に加え、週ごとのマージPR数グラフ、CI実行結果の推移、リリースのタイムライン、最近のPR一覧を表示します。データはブラウザから API を取得し、localStorage にキャッシュして表示します。',
+    metric: '単体テスト 19 件 ／ GitHub API + Mantine',
+    links: [
+      { label: 'サイトを開く', href: 'https://kitta81.github.io/todo-dev-dashboard/' },
+      { label: 'リポジトリ', href: 'https://github.com/kitta81/todo-dev-dashboard' },
     ],
   },
   {
