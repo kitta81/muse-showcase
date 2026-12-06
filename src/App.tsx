@@ -99,7 +99,7 @@ const stats = [
   { to: 217, suffix: ' 件', label: 'TODOアプリの単体テスト' },
   { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
   { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-  { to: 4, suffix: ' つ', label: '公開中の自作Webアプリ' },
+  { to: 5, suffix: ' つ', label: '公開中の自作Webアプリ' },
 ]
 
 type CaseStudy = {
@@ -129,6 +129,16 @@ const cases: CaseStudy[] = [
     links: [
       { label: 'サイトを開く', href: 'https://kitta81.github.io/todo-dev-dashboard/' },
       { label: 'リポジトリ', href: 'https://github.com/kitta81/todo-dev-dashboard' },
+    ],
+  },
+  {
+    tag: 'TEMPLATE',
+    title: '読書記録アプリ',
+    body: 'TODOアプリをテンプレートリポジトリとして生成した、最初の派生アプリ。本の登録（タイトル・著者）に、読みたい／読書中／読了の状態管理、★1〜5の評価、読了日、一言感想の記録ができ、検索・状態フィルタ、状態別の冊数と今年の読了数の統計を表示します。データは localStorage に保存し、JSON のエクスポート／インポート、ダークモード、PWA に対応。CI、CodeQL、メトリクス履歴、死活監視、ブランチ保護、Gemini レビューといったテンプレート由来の土台をそのまま継承しています。',
+    metric: '単体テスト 126 件 ／ カバレッジ 90% ゲート',
+    links: [
+      { label: 'サイトを開く', href: 'https://kitta81.github.io/reading-log/' },
+      { label: 'リポジトリ', href: 'https://github.com/kitta81/reading-log' },
     ],
   },
   {

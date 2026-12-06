@@ -27,6 +27,7 @@ describe('App', () => {
     for (const title of [
       'TODOアプリ開発',
       'TODOアプリ開発ダッシュボード',
+      '読書記録アプリ',
       'バグ退治シューティング',
       'リリース自動化',
       '品質管理とAIレビュー',
@@ -42,6 +43,8 @@ describe('App', () => {
     expect(hrefs).toContain('https://kitta81.github.io/todo-app/')
     expect(hrefs).toContain('https://kitta81.github.io/todo-dev-dashboard/')
     expect(hrefs).toContain('https://github.com/kitta81/todo-dev-dashboard')
+    expect(hrefs).toContain('https://kitta81.github.io/reading-log/')
+    expect(hrefs).toContain('https://github.com/kitta81/reading-log')
     expect(hrefs).toContain('https://kitta81.github.io/bug-shooter/')
     expect(hrefs).toContain('https://github.com/kitta81/bug-shooter')
   })
