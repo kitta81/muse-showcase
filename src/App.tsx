@@ -4,7 +4,8 @@ import Counter from './components/Counter'
 import HeroVideo from './components/HeroVideo'
 import Magnetic from './components/Magnetic'
 import VideoBand from './components/VideoBand'
-import { useIsMobile } from './hooks'
+import { useIsMobile, useProjectStats } from './hooks'
+import type { ProjectStats } from './lib/projectStats'
 
 const Scene3D = lazy(() => import('./components/Scene3D'))
 
@@ -95,12 +96,14 @@ const capabilities = [
   },
 ]
 
-const stats = [
-  { to: 224, suffix: ' 件', label: 'TODOアプリの単体テスト' },
-  { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
-  { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-  { to: 5, suffix: ' つ', label: '公開中の自作Webアプリ' },
-]
+function buildStats(project: ProjectStats) {
+  return [
+    { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
+    { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
+    { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
+    { to: 5, suffix: ' つ', label: '公開中の自作Webアプリ' },
+  ]
+}
 
 type CaseStudy = {
   tag: string
@@ -110,78 +113,80 @@ type CaseStudy = {
   links?: { label: string; href: string }[]
 }
 
-const cases: CaseStudy[] = [
-  {
-    tag: 'DEVELOPMENT',
-    title: 'TODOアプリ開発',
-    body: 'React + TypeScript 化から、Issue・PR・AIレビュー（Gemini Code Assist）・テスト・CI/CD まで実運用の流れで構築。サブタスクや複数リストなど、機能追加を継続的に回しています。v0.6.0 ではバックエンドを導入し、Supabase（PostgreSQL + RLS）と Google ログインを追加。ログインするとアカウント単位でクラウド同期し、未ログイン時は localStorage のみで動作します。あわせて App.tsx を domain / hooks / components へ分割する大規模リファクタも実施しました。v0.8.0 で Sentry によるエラー監視、v0.9.0 で GitHub Actions による30分間隔の死活監視（公開中の3サイトが対象で、ダウン時は Issue を自動作成し、復旧時に自動で閉じる）が稼働し始め、運用面も整いました。v0.10.0 ではテンプレートリポジトリ化し、手順書（docs/template.md）と初期化スクリプト、開発環境の再現性整備、AIツール向けの入口ファイルまで『型』として整備。最新版 v0.10.1 では TypeScript 7 をサイドバイサイド方式（型チェックは TS 7、Lint は TS 6 の API）で導入し、周辺ツールの対応を待たずに最新コンパイラへ移行しています。',
-    metric: '単体テスト 224 件 ／ カバレッジ 90% ゲート',
+function buildCases(project: ProjectStats): CaseStudy[] {
+  return [
+    {
+      tag: 'DEVELOPMENT',
+      title: 'TODOアプリ開発',
+      body: `React + TypeScript 化から、Issue・PR・AIレビュー（Gemini Code Assist）・テスト・CI/CD まで実運用の流れで構築。サブタスクや複数リストなど、機能追加を継続的に回しています。v0.6.0 ではバックエンドを導入し、Supabase（PostgreSQL + RLS）と Google ログインを追加。ログインするとアカウント単位でクラウド同期し、未ログイン時は localStorage のみで動作します。あわせて App.tsx を domain / hooks / components へ分割する大規模リファクタも実施しました。v0.8.0 で Sentry によるエラー監視、v0.9.0 で GitHub Actions による30分間隔の死活監視（公開中の3サイトが対象で、ダウン時は Issue を自動作成し、復旧時に自動で閉じる）が稼働し始め、運用面も整いました。v0.10.0 ではテンプレートリポジトリ化し、手順書（docs/template.md）と初期化スクリプト、開発環境の再現性整備、AIツール向けの入口ファイルまで『型』として整備。最新版 ${project.todoVersion} では TypeScript 7 をサイドバイサイド方式（型チェックは TS 7、Lint は TS 6 の API）で導入し、周辺ツールの対応を待たずに最新コンパイラへ移行しています。`,
+      metric: `単体テスト ${project.todoTests} 件 ／ カバレッジ 90% ゲート`,
     links: [
       { label: 'サイトを開く', href: 'https://kitta81.github.io/todo-app/' },
       { label: 'リポジトリ', href: 'https://github.com/kitta81/todo-app' },
     ],
   },
-  {
-    tag: 'DASHBOARD',
-    title: 'TODOアプリ開発ダッシュボード',
-    body: 'TODOアプリ（kitta81/todo-app）の開発状況を GitHub API から取得して可視化するダッシュボード。最新バージョン、総リリース数、累計マージPR数、クローズ済みIssue数、CI成功率、CI平均所要時間の KPI に加え、週ごとのマージPR数グラフ、CI実行結果の推移、リリースのタイムライン、最近のPR一覧を表示します。さらに、PRの平均リードタイムやIssueの平均クローズ日数といったリードタイム系の指標、PRサイズとレビューコメント数、テスト数・カバレッジの推移グラフも表示します。データはブラウザから API を取得し、localStorage にキャッシュして表示します。',
-    metric: '単体テスト 33 件 ／ GitHub API + Mantine',
-    links: [
-      { label: 'サイトを開く', href: 'https://kitta81.github.io/todo-dev-dashboard/' },
-      { label: 'リポジトリ', href: 'https://github.com/kitta81/todo-dev-dashboard' },
-    ],
-  },
-  {
-    tag: 'TEMPLATE',
-    title: '読書記録アプリ',
-    body: 'TODOアプリをテンプレートリポジトリとして生成した、最初の派生アプリ。本の登録（タイトル・著者）に、読みたい／読書中／読了の状態管理、★1〜5の評価、読了日、一言感想の記録ができ、検索・状態フィルタ、状態別の冊数と今年の読了数の統計を表示します。データは localStorage に保存し、JSON のエクスポート／インポート、ダークモード、PWA に対応。CI、CodeQL、メトリクス履歴、死活監視、ブランチ保護、Gemini レビューといったテンプレート由来の土台をそのまま継承しています。',
-    metric: '単体テスト 126 件 ／ カバレッジ 90% ゲート',
-    links: [
-      { label: 'サイトを開く', href: 'https://kitta81.github.io/reading-log/' },
-      { label: 'リポジトリ', href: 'https://github.com/kitta81/reading-log' },
-    ],
-  },
-  {
-    tag: 'GAME',
-    title: 'バグ退治シューティング',
-    body: 'Canvas 2D で描く縦スクロールシューティング。直進・サイン波・狙撃・分裂など敵バグ5種と大型ボス「本番障害」、ショット強化やシールドのパワーアップを実装。効果音は Web Audio API で合成し、素材ファイルなしで鳴らしています。',
-    metric: '単体テスト 23 件 ／ Canvas 2D + Web Audio',
-    links: [
-      { label: 'ゲームで遊ぶ', href: 'https://kitta81.github.io/bug-shooter/' },
-      { label: 'リポジトリ', href: 'https://github.com/kitta81/bug-shooter' },
-    ],
-  },
-  {
-    tag: 'RELEASE',
-    title: 'リリース自動化',
-    body: 'release-please と専用の GitHub App を組み合わせ、リリースPRの作成からCIの自動起動、タグとリリースノートの公開までを自動化。手作業のリリース手順をなくしました。',
-    metric: 'GitHub App トークンでPRにCIが自動起動',
-  },
-  {
-    tag: 'QUALITY',
-    title: '品質管理とAIレビュー',
-    body: 'PRごとにAIレビューの指摘へ全件対応し、単体テストとカバレッジのゲート、CodeQL と npm audit によるセキュリティチェックをCIに組み込んでいます。',
-    metric: 'カバレッジ 90% ゲート ／ 依存の自動更新',
-  },
-  {
-    tag: 'SHOWCASE',
-    title: 'このサイトの構築',
-    body: 'このショーケース自体も Muse が構築しました。React Three Fiber の3Dシーンと Framer Motion のアニメーションで、動きのあるページを実装し、CI/CD で公開しています。',
-    metric: 'Three.js + Framer Motion ／ GitHub Pages',
-  },
-  {
-    tag: 'RESEARCH',
-    title: '調査レポートの作成',
-    body: '公式ページや一次情報をあたり、数字で裏付けた比較表やレポートにまとめます。結論だけでなく、根拠とトレードオフまで添えて渡します。',
-    metric: '一次情報の確認を前提に調査',
-  },
-  {
-    tag: 'AUTOMATION',
-    title: '定期作業の自動化',
-    body: '定期的なチェックや集計、レポート作成をスケジュール実行し、変化があったときだけ知らせる仕組みを作ります。決めた範囲を超えて勝手に動くことはありません。',
-    metric: 'スケジュール実行 ／ 変化時のみ通知',
-  },
-]
+    {
+      tag: 'DASHBOARD',
+      title: 'TODOアプリ開発ダッシュボード',
+      body: 'TODOアプリ（kitta81/todo-app）の開発状況を GitHub API から取得して可視化するダッシュボード。最新バージョン、総リリース数、累計マージPR数、クローズ済みIssue数、CI成功率、CI平均所要時間の KPI に加え、週ごとのマージPR数グラフ、CI実行結果の推移、リリースのタイムライン、最近のPR一覧を表示します。さらに、PRの平均リードタイムやIssueの平均クローズ日数といったリードタイム系の指標、PRサイズとレビューコメント数、テスト数・カバレッジの推移グラフも表示します。データはブラウザから API を取得し、localStorage にキャッシュして表示します。',
+      metric: '単体テスト 33 件 ／ GitHub API + Mantine',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/todo-dev-dashboard/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/todo-dev-dashboard' },
+      ],
+    },
+    {
+      tag: 'TEMPLATE',
+      title: '読書記録アプリ',
+      body: 'TODOアプリをテンプレートリポジトリとして生成した、最初の派生アプリ。本の登録（タイトル・著者）に、読みたい／読書中／読了の状態管理、★1〜5の評価、読了日、一言感想の記録ができ、検索・状態フィルタ、状態別の冊数と今年の読了数の統計を表示します。データは localStorage に保存し、JSON のエクスポート／インポート、ダークモード、PWA に対応。CI、CodeQL、メトリクス履歴、死活監視、ブランチ保護、Gemini レビューといったテンプレート由来の土台をそのまま継承しています。',
+      metric: `単体テスト ${project.readingTests} 件 ／ カバレッジ 90% ゲート`,
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/reading-log/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/reading-log' },
+      ],
+    },
+    {
+      tag: 'GAME',
+      title: 'バグ退治シューティング',
+      body: 'Canvas 2D で描く縦スクロールシューティング。直進・サイン波・狙撃・分裂など敵バグ5種と大型ボス「本番障害」、ショット強化やシールドのパワーアップを実装。効果音は Web Audio API で合成し、素材ファイルなしで鳴らしています。',
+      metric: '単体テスト 23 件 ／ Canvas 2D + Web Audio',
+      links: [
+        { label: 'ゲームで遊ぶ', href: 'https://kitta81.github.io/bug-shooter/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/bug-shooter' },
+      ],
+    },
+    {
+      tag: 'RELEASE',
+      title: 'リリース自動化',
+      body: 'release-please と専用の GitHub App を組み合わせ、リリースPRの作成からCIの自動起動、タグとリリースノートの公開までを自動化。手作業のリリース手順をなくしました。',
+      metric: 'GitHub App トークンでPRにCIが自動起動',
+    },
+    {
+      tag: 'QUALITY',
+      title: '品質管理とAIレビュー',
+      body: 'PRごとにAIレビューの指摘へ全件対応し、単体テストとカバレッジのゲート、CodeQL と npm audit によるセキュリティチェックをCIに組み込んでいます。',
+      metric: 'カバレッジ 90% ゲート ／ 依存の自動更新',
+    },
+    {
+      tag: 'SHOWCASE',
+      title: 'このサイトの構築',
+      body: 'このショーケース自体も Muse が構築しました。React Three Fiber の3Dシーンと Framer Motion のアニメーションで、動きのあるページを実装し、CI/CD で公開しています。',
+      metric: 'Three.js + Framer Motion ／ GitHub Pages',
+    },
+    {
+      tag: 'RESEARCH',
+      title: '調査レポートの作成',
+      body: '公式ページや一次情報をあたり、数字で裏付けた比較表やレポートにまとめます。結論だけでなく、根拠とトレードオフまで添えて渡します。',
+      metric: '一次情報の確認を前提に調査',
+    },
+    {
+      tag: 'AUTOMATION',
+      title: '定期作業の自動化',
+      body: '定期的なチェックや集計、レポート作成をスケジュール実行し、変化があったときだけ知らせる仕組みを作ります。決めた範囲を超えて勝手に動くことはありません。',
+      metric: 'スケジュール実行 ／ 変化時のみ通知',
+    },
+  ]
+}
 
 const marqueeWords = [
   'リサーチ',
@@ -217,6 +222,9 @@ function Wave({ fill, flip = false }: { fill: string; flip?: boolean }) {
 
 export default function App() {
   const isMobile = useIsMobile()
+  const project = useProjectStats()
+  const stats = buildStats(project)
+  const cases = buildCases(project)
   const marquee = [...marqueeWords, ...marqueeWords]
 
   const heroRef = useRef<HTMLElement>(null)

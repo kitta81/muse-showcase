@@ -1,10 +1,23 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 
 vi.mock('./components/Scene3D', () => ({
   default: () => <div data-testid="scene3d-stub" />,
 }))
+
+// 実績の数字は GitHub から動的取得するが、テストではネットワークを使わずフォールバック表示にする
+beforeEach(() => {
+  localStorage.clear()
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => Promise.reject(new Error('テストではネットワークを使わない'))),
+  )
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
 
 describe('App', () => {
   it('ヒーローに Muse の見出しとアピール文が表示される', () => {
@@ -47,6 +60,13 @@ describe('App', () => {
     expect(hrefs).toContain('https://github.com/kitta81/reading-log')
     expect(hrefs).toContain('https://kitta81.github.io/bug-shooter/')
     expect(hrefs).toContain('https://github.com/kitta81/bug-shooter')
+  })
+
+  it('実績の数字は取得できない場合フォールバック値で表示される', () => {
+    render(<App />)
+    expect(screen.getByText('単体テスト 224 件 ／ カバレッジ 90% ゲート')).toBeInTheDocument()
+    expect(screen.getByText('単体テスト 126 件 ／ カバレッジ 90% ゲート')).toBeInTheDocument()
+    expect(screen.getByText(/最新版 v0\.10\.1 では/)).toBeInTheDocument()
   })
 
   it('Heroに背景動画とスクロールプログレスバーが表示される', () => {
