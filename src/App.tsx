@@ -96,7 +96,7 @@ const capabilities = [
 ]
 
 const stats = [
-  { to: 217, suffix: ' 件', label: 'TODOアプリの単体テスト' },
+  { to: 224, suffix: ' 件', label: 'TODOアプリの単体テスト' },
   { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
   { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
   { to: 5, suffix: ' つ', label: '公開中の自作Webアプリ' },
@@ -114,8 +114,8 @@ const cases: CaseStudy[] = [
   {
     tag: 'DEVELOPMENT',
     title: 'TODOアプリ開発',
-    body: 'React + TypeScript 化から、Issue・PR・AIレビュー（Gemini Code Assist）・テスト・CI/CD まで実運用の流れで構築。サブタスクや複数リストなど、機能追加を継続的に回しています。v0.6.0 ではバックエンドを導入し、Supabase（PostgreSQL + RLS）と Google ログインを追加。ログインするとアカウント単位でクラウド同期し、未ログイン時は localStorage のみで動作します。あわせて App.tsx を domain / hooks / components へ分割する大規模リファクタも実施しました。最新版 v0.9.0 では運用面も整い、v0.8.0 で Sentry によるエラー監視、v0.9.0 で GitHub Actions による30分間隔の死活監視（公開中の3サイトが対象で、ダウン時は Issue を自動作成し、復旧時に自動で閉じる）が稼働し始めました。',
-    metric: '単体テスト 217 件 ／ カバレッジ 90% ゲート',
+    body: 'React + TypeScript 化から、Issue・PR・AIレビュー（Gemini Code Assist）・テスト・CI/CD まで実運用の流れで構築。サブタスクや複数リストなど、機能追加を継続的に回しています。v0.6.0 ではバックエンドを導入し、Supabase（PostgreSQL + RLS）と Google ログインを追加。ログインするとアカウント単位でクラウド同期し、未ログイン時は localStorage のみで動作します。あわせて App.tsx を domain / hooks / components へ分割する大規模リファクタも実施しました。v0.8.0 で Sentry によるエラー監視、v0.9.0 で GitHub Actions による30分間隔の死活監視（公開中の3サイトが対象で、ダウン時は Issue を自動作成し、復旧時に自動で閉じる）が稼働し始め、運用面も整いました。v0.10.0 ではテンプレートリポジトリ化し、手順書（docs/template.md）と初期化スクリプト、開発環境の再現性整備、AIツール向けの入口ファイルまで『型』として整備。最新版 v0.10.1 では TypeScript 7 をサイドバイサイド方式（型チェックは TS 7、Lint は TS 6 の API）で導入し、周辺ツールの対応を待たずに最新コンパイラへ移行しています。',
+    metric: '単体テスト 224 件 ／ カバレッジ 90% ゲート',
     links: [
       { label: 'サイトを開く', href: 'https://kitta81.github.io/todo-app/' },
       { label: 'リポジトリ', href: 'https://github.com/kitta81/todo-app' },
