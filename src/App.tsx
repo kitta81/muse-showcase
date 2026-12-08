@@ -101,7 +101,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 5, suffix: ' つ', label: '公開中の自作Webアプリ' },
+    { to: 6, suffix: ' つ', label: '公開中の自作Webアプリ' },
   ]
 }
 
@@ -143,6 +143,16 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/reading-log/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/reading-log' },
+      ],
+    },
+    {
+      tag: 'APP',
+      title: 'FF7風ポモドーロタイマー',
+      body: 'TODOアプリのテンプレートから作った、1997年版『ファイナルファンタジーVII』のUIを再現した Materia UI 製のポモドーロタイマー。集中時間の進行を ATB ゲージ風に表示し、集中セッションが終わると Limit Break 演出と効果音で知らせます。集中・休憩・長い休憩の時間は変更でき、セッション数と集中時間は localStorage に記録します。',
+      metric: '単体テスト 94 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/pomodoro-timer/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/pomodoro-timer' },
       ],
     },
     {
