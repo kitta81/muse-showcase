@@ -42,6 +42,7 @@ describe('App', () => {
       'TODOアプリ開発ダッシュボード',
       '読書記録アプリ',
       'FF7風ポモドーロタイマー',
+      '光の森',
       'バグ退治シューティング',
       'リリース自動化',
       '品質管理とAIレビュー',
@@ -63,6 +64,8 @@ describe('App', () => {
     expect(hrefs).toContain('https://github.com/kitta81/bug-shooter')
     expect(hrefs).toContain('https://kitta81.github.io/pomodoro-timer/')
     expect(hrefs).toContain('https://github.com/kitta81/pomodoro-timer')
+    expect(hrefs).toContain('https://kitta81.github.io/firefly-lights/')
+    expect(hrefs).toContain('https://github.com/kitta81/firefly-lights')
   })
 
   it('実績の数字は取得できない場合フォールバック値で表示される', () => {

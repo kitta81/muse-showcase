@@ -101,7 +101,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 6, suffix: ' つ', label: '公開中の自作Webアプリ' },
+    { to: 7, suffix: ' つ', label: '公開中の自作Webアプリ' },
   ]
 }
 
@@ -153,6 +153,16 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/pomodoro-timer/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/pomodoro-timer' },
+      ],
+    },
+    {
+      tag: 'ART',
+      title: '光の森',
+      body: '画面をなぞるとホタルが生まれ、光と音が重なるインタラクティブ作品。なぞった軌跡に沿ってホタルが舞い、ふわりと漂いながら明滅して、ゆっくり消えていく。なぞるたびに Web Audio API でペンタトニックの短いトーンが重なり、サウンドのオン・オフを切り替えられる。背景は深い緑から黒へのグラデーションに木々のシルエットを重ねた暗い森で、保存するのはサウンド設定のみ。PWA にも対応している。',
+      metric: '単体テスト 100 件 ／ Canvas 2D + Web Audio',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/firefly-lights/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/firefly-lights' },
       ],
     },
     {
