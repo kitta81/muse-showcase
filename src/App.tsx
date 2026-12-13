@@ -101,7 +101,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 7, suffix: ' つ', label: '公開中の自作Webアプリ' },
+    { to: 8, suffix: ' つ', label: '公開中の自作Webアプリ' },
   ]
 }
 
@@ -163,6 +163,16 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/firefly-lights/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/firefly-lights' },
+      ],
+    },
+    {
+      tag: 'APP',
+      title: 'カウントダウンタイマー',
+      body: 'TODOアプリのテンプレートから作った、目標日時までの残り時間を表示するミニアプリ。タイトルと目標日時を登録すると「あと○日 ○時間 ○分 ○秒」を1秒ごとにリアルタイム表示し、期限を過ぎると終了表示に切り替わります。複数のカウントダウンを期限の近い順に並べて管理でき、データは localStorage に保存して再訪時に復元します。PWA にも対応しています。',
+      metric: '単体テスト 60 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/countdown-timer/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/countdown-timer' },
       ],
     },
     {
