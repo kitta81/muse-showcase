@@ -101,7 +101,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 8, suffix: ' つ', label: '公開中の自作Webアプリ' },
+    { to: 9, suffix: ' つ', label: '公開中の自作Webアプリ' },
   ]
 }
 
@@ -173,6 +173,16 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/countdown-timer/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/countdown-timer' },
+      ],
+    },
+    {
+      tag: 'APP',
+      title: 'おみくじ',
+      body: 'TODOアプリのテンプレートから作った、今日の運勢を引くミニアプリ。ボタンを押すと総合運勢（大吉・中吉・小吉・吉・末吉・凶）を重み付きで抽選し、運勢ごとの一言メッセージと、仕事運・金運・健康運・恋愛運の項目別運勢を表示します。引いた結果は履歴として localStorage に保存し、直近の結果を再訪時に復元します。PWA にも対応しています。',
+      metric: '単体テスト 57 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/omikuji/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/omikuji' },
       ],
     },
     {

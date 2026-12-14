@@ -44,6 +44,7 @@ describe('App', () => {
       'FF7風ポモドーロタイマー',
       '光の森',
       'カウントダウンタイマー',
+      'おみくじ',
       'バグ退治シューティング',
       'リリース自動化',
       '品質管理とAIレビュー',
@@ -69,6 +70,8 @@ describe('App', () => {
     expect(hrefs).toContain('https://github.com/kitta81/firefly-lights')
     expect(hrefs).toContain('https://kitta81.github.io/countdown-timer/')
     expect(hrefs).toContain('https://github.com/kitta81/countdown-timer')
+    expect(hrefs).toContain('https://kitta81.github.io/omikuji/')
+    expect(hrefs).toContain('https://github.com/kitta81/omikuji')
   })
 
   it('実績の数字は取得できない場合フォールバック値で表示される', () => {
