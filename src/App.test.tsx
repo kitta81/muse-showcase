@@ -45,6 +45,7 @@ describe('App', () => {
       '光の森',
       'カウントダウンタイマー',
       'おみくじ',
+      'パスワード生成器',
       'バグ退治シューティング',
       'リリース自動化',
       '品質管理とAIレビュー',
@@ -72,6 +73,8 @@ describe('App', () => {
     expect(hrefs).toContain('https://github.com/kitta81/countdown-timer')
     expect(hrefs).toContain('https://kitta81.github.io/omikuji/')
     expect(hrefs).toContain('https://github.com/kitta81/omikuji')
+    expect(hrefs).toContain('https://kitta81.github.io/password-generator/')
+    expect(hrefs).toContain('https://github.com/kitta81/password-generator')
   })
 
   it('実績の数字は取得できない場合フォールバック値で表示される', () => {

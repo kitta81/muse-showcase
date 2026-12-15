@@ -101,7 +101,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 9, suffix: ' つ', label: '公開中の自作Webアプリ' },
+    { to: 10, suffix: ' つ', label: '公開中の自作Webアプリ' },
   ]
 }
 
@@ -183,6 +183,16 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/omikuji/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/omikuji' },
+      ],
+    },
+    {
+      tag: 'APP',
+      title: 'パスワード生成器',
+      body: 'TODOアプリのテンプレートから作った、ランダムパスワードを生成するミニアプリ。長さ（8〜64文字）と文字種（小文字・大文字・数字・記号）を選ぶと、暗号学的に安全な乱数（crypto.getRandomValues）で生成し、強度の目安も表示します。生成したパスワードは保存せず、設定だけを localStorage に残します。PWA にも対応しています。',
+      metric: '単体テスト 70 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/password-generator/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/password-generator' },
       ],
     },
     {
