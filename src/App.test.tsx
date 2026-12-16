@@ -46,6 +46,7 @@ describe('App', () => {
       'カウントダウンタイマー',
       'おみくじ',
       'パスワード生成器',
+      '単位変換ツール',
       'バグ退治シューティング',
       'リリース自動化',
       '品質管理とAIレビュー',
@@ -75,6 +76,8 @@ describe('App', () => {
     expect(hrefs).toContain('https://github.com/kitta81/omikuji')
     expect(hrefs).toContain('https://kitta81.github.io/password-generator/')
     expect(hrefs).toContain('https://github.com/kitta81/password-generator')
+    expect(hrefs).toContain('https://kitta81.github.io/unit-converter/')
+    expect(hrefs).toContain('https://github.com/kitta81/unit-converter')
   })
 
   it('実績の数字は取得できない場合フォールバック値で表示される', () => {
