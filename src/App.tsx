@@ -101,7 +101,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 10, suffix: ' つ', label: '公開中の自作Webアプリ' },
+    { to: 11, suffix: ' つ', label: '公開中の自作Webアプリ' },
   ]
 }
 
@@ -193,6 +193,16 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/password-generator/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/password-generator' },
+      ],
+    },
+    {
+      tag: 'APP',
+      title: '単位変換ツール',
+      body: 'TODOアプリのテンプレートから作った、長さ・重さ・温度など8カテゴリ57単位を変換できるミニアプリ。数値を入力すると変換先の単位で即座に結果を表示し、変換元と変換先の入れ替えや結果のコピーにも対応します。設定は localStorage に保存して再訪時に復元し、PWA にも対応しています。',
+      metric: '単体テスト 100 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/unit-converter/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/unit-converter' },
       ],
     },
     {
