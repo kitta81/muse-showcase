@@ -101,7 +101,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 11, suffix: ' つ', label: '公開中の自作Webアプリ' },
+    { to: 12, suffix: ' つ', label: '公開中の自作Webアプリ' },
   ]
 }
 
@@ -203,6 +203,16 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/unit-converter/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/unit-converter' },
+      ],
+    },
+    {
+      tag: 'APP',
+      title: 'ストップウォッチ',
+      body: 'TODOアプリのテンプレートから作った、ラップ記録付きのストップウォッチ。計測の開始・一時停止・再開・リセットに加え、計測中にラップを記録して一覧で確認できます。PWA にも対応しています。',
+      metric: '単体テスト 79 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/stopwatch/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/stopwatch' },
       ],
     },
     {
