@@ -102,7 +102,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 12, suffix: ' つ', label: '公開中の自作Webアプリ' },
+    { to: 13, suffix: ' つ', label: '公開中の自作Webアプリ' },
   ]
 }
 
@@ -214,6 +214,16 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/stopwatch/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/stopwatch' },
+      ],
+    },
+    {
+      tag: 'APP',
+      title: '文字数カウンター',
+      body: 'TODOアプリのテンプレートから作った、入力したテキストの文字数を数えるミニアプリ。文字数に加えて行数・段落・単語・文・UTF-8バイト数・原稿用紙換算までまとめて表示します。PWA にも対応しています。',
+      metric: '単体テスト 67 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/character-counter/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/character-counter' },
       ],
     },
     {
