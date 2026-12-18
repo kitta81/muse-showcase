@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 
@@ -88,6 +88,37 @@ describe('App', () => {
     expect(screen.getByText('単体テスト 224 件 ／ カバレッジ 90% ゲート')).toBeInTheDocument()
     expect(screen.getByText('単体テスト 126 件 ／ カバレッジ 90% ゲート')).toBeInTheDocument()
     expect(screen.getByText(/最新版 v0\.10\.1 では/)).toBeInTheDocument()
+  })
+
+  it('実績をキーワードで絞り込める', () => {
+    render(<App />)
+    expect(screen.getByText(/全16件中 16件を表示/)).toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('実績をキーワードで検索'), {
+      target: { value: 'おみくじ' },
+    })
+    expect(screen.getByRole('heading', { name: 'おみくじ' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'ストップウォッチ' })).not.toBeInTheDocument()
+    expect(screen.getByText(/全16件中 1件を表示/)).toBeInTheDocument()
+  })
+
+  it('実績をタグで絞り込める', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'GAME' }))
+    expect(screen.getByRole('heading', { name: 'バグ退治シューティング' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'おみくじ' })).not.toBeInTheDocument()
+    expect(screen.getByText(/全16件中 1件を表示/)).toBeInTheDocument()
+  })
+
+  it('絞り込み結果が0件ならメッセージが出て、リセットで全件に戻る', () => {
+    render(<App />)
+    fireEvent.change(screen.getByLabelText('実績をキーワードで検索'), {
+      target: { value: '存在しない言葉xyz' },
+    })
+    expect(screen.getByText(/条件に合う実績がありません/)).toBeInTheDocument()
+    expect(screen.getByText(/全16件中 0件を表示/)).toBeInTheDocument()
+    fireEvent.click(screen.getAllByRole('button', { name: '絞り込みをリセット' })[0])
+    expect(screen.getByText(/全16件中 16件を表示/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'おみくじ' })).toBeInTheDocument()
   })
 
   it('Heroに背景動画とスクロールプログレスバーが表示される', () => {

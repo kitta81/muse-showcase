@@ -1,4 +1,4 @@
-import { Suspense, lazy, useRef, useState, type ReactNode } from 'react'
+import { Suspense, lazy, useMemo, useRef, useState, type ReactNode } from 'react'
 import { MotionConfig, motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import Counter from './components/Counter'
 import HeroVideo from './components/HeroVideo'
@@ -6,6 +6,7 @@ import Magnetic from './components/Magnetic'
 import VideoBand from './components/VideoBand'
 import { useIsMobile, useProjectStats } from './hooks'
 import type { ProjectStats } from './lib/projectStats'
+import { collectTags, filterCases, isFilterActive } from './lib/caseFilter'
 
 const Scene3D = lazy(() => import('./components/Scene3D'))
 
@@ -294,8 +295,21 @@ export default function App() {
   const isMobile = useIsMobile()
   const project = useProjectStats()
   const stats = buildStats(project)
-  const cases = buildCases(project)
+  const cases = useMemo(() => buildCases(project), [project])
   const marquee = [...marqueeWords, ...marqueeWords]
+
+  const [caseKeyword, setCaseKeyword] = useState('')
+  const [caseTag, setCaseTag] = useState<string | null>(null)
+  const caseTags = useMemo(() => collectTags(cases), [cases])
+  const visibleCases = useMemo(
+    () => filterCases(cases, { keyword: caseKeyword, tag: caseTag }),
+    [cases, caseKeyword, caseTag],
+  )
+  const caseFilterActive = isFilterActive({ keyword: caseKeyword, tag: caseTag })
+  const resetCaseFilter = () => {
+    setCaseKeyword('')
+    setCaseTag(null)
+  }
 
   const heroRef = useRef<HTMLElement>(null)
   const { scrollYProgress: heroProgress } = useScroll({
@@ -453,8 +467,58 @@ export default function App() {
             ))}
           </div>
 
+          <div className="case-filter">
+            <label className="case-search">
+              <span className="case-search-label">実績を検索</span>
+              <input
+                type="search"
+                value={caseKeyword}
+                onChange={(e) => setCaseKeyword(e.target.value)}
+                placeholder="キーワードで検索（例: Canvas、テスト）"
+                aria-label="実績をキーワードで検索"
+              />
+            </label>
+            <div className="case-tags" role="group" aria-label="タグで絞り込み">
+              <button
+                type="button"
+                className={caseTag === null ? 'case-tag is-active' : 'case-tag'}
+                aria-pressed={caseTag === null}
+                onClick={() => setCaseTag(null)}
+              >
+                すべて
+              </button>
+              {caseTags.map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  className={caseTag === tag ? 'case-tag is-active' : 'case-tag'}
+                  aria-pressed={caseTag === tag}
+                  onClick={() => setCaseTag(caseTag === tag ? null : tag)}
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+            <p className="case-count" aria-live="polite">
+              全{cases.length}件中 {visibleCases.length}件を表示
+              {caseFilterActive && (
+                <button type="button" className="case-reset" onClick={resetCaseFilter}>
+                  絞り込みをリセット
+                </button>
+              )}
+            </p>
+          </div>
+
+          {visibleCases.length === 0 ? (
+            <div className="case-empty">
+              <p>条件に合う実績がありません。キーワードやタグを変えてみてください。</p>
+              <button type="button" className="case-reset" onClick={resetCaseFilter}>
+                絞り込みをリセット
+              </button>
+            </div>
+          ) : (
           <div className="cases">
-            {cases.map((c, i) => (
+            {visibleCases.map((c, i) => (
               <motion.article
                 key={c.title}
                 className="case"
@@ -478,6 +542,7 @@ export default function App() {
               </motion.article>
             ))}
           </div>
+          )}
         </div>
       </section>
       <Wave fill="#14102b" flip />
