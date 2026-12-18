@@ -1,0 +1,68 @@
+/**
+ * 実績（ケーススタディ）の検索・タグ絞り込みロジック。
+ *
+ * キーワードはタイトル・本文・タグ・metric を対象に部分一致で探す。
+ * 大文字小文字と空白（全角空白・連続空白・前後空白）の違いは吸収し、
+ * 空白区切りの複数キーワードは AND 条件で評価する。
+ * タグ絞り込みはキーワード条件と AND で組み合わせる。
+ */
+
+export interface CaseFilterable {
+  tag: string
+  title: string
+  body: string
+  metric: string
+}
+
+export interface CaseFilter {
+  /** 検索キーワード。空文字・空白のみなら条件なし。 */
+  keyword: string
+  /** 選択中のタグ。null なら全タグ対象。 */
+  tag: string | null
+}
+
+/** 大文字小文字・全角半角・空白の揺れを吸収して比較用に正規化する。 */
+export function normalizeText(text: string): string {
+  return text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim()
+}
+
+/** キーワードを正規化して空白区切りのトークンに分ける。 */
+export function keywordTokens(keyword: string): string[] {
+  const normalized = normalizeText(keyword)
+  return normalized === '' ? [] : normalized.split(' ')
+}
+
+function searchableText(caseStudy: CaseFilterable): string {
+  return normalizeText(
+    [caseStudy.title, caseStudy.body, caseStudy.tag, caseStudy.metric].join(' '),
+  )
+}
+
+/** キーワードとタグで実績を絞り込む。元の順序は保つ。 */
+export function filterCases<T extends CaseFilterable>(cases: T[], filter: CaseFilter): T[] {
+  const tokens = keywordTokens(filter.keyword)
+  return cases.filter((caseStudy) => {
+    if (filter.tag !== null && caseStudy.tag !== filter.tag) return false
+    if (tokens.length === 0) return true
+    const text = searchableText(caseStudy)
+    return tokens.every((token) => text.includes(token))
+  })
+}
+
+/** 実績に現れるタグを出現順に重複なく集める。 */
+export function collectTags(cases: CaseFilterable[]): string[] {
+  const seen = new Set<string>()
+  const tags: string[] = []
+  for (const caseStudy of cases) {
+    if (!seen.has(caseStudy.tag)) {
+      seen.add(caseStudy.tag)
+      tags.push(caseStudy.tag)
+    }
+  }
+  return tags
+}
+
+/** 絞り込み条件が初期状態（キーワードなし・全タグ）かどうか。 */
+export function isFilterActive(filter: CaseFilter): boolean {
+  return keywordTokens(filter.keyword).length > 0 || filter.tag !== null
+}

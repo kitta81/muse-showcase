@@ -1,0 +1,122 @@
+import { describe, expect, it } from 'vitest'
+import {
+  collectTags,
+  filterCases,
+  isFilterActive,
+  keywordTokens,
+  normalizeText,
+  type CaseFilterable,
+} from './caseFilter'
+
+const cases: CaseFilterable[] = [
+  {
+    tag: 'APP',
+    title: 'おみくじ',
+    body: '今日の運勢を引くミニアプリ。結果は localStorage に保存します。',
+    metric: '単体テスト 57 件 ／ カバレッジ 90% ゲート',
+  },
+  {
+    tag: 'APP',
+    title: 'パスワード生成器',
+    body: 'crypto.getRandomValues で安全な乱数を生成します。',
+    metric: '単体テスト 70 件 ／ カバレッジ 90% ゲート',
+  },
+  {
+    tag: 'GAME',
+    title: 'バグ退治シューティング',
+    body: 'Canvas 2D で描く縦スクロールシューティング。',
+    metric: '単体テスト 23 件 ／ Canvas 2D + Web Audio',
+  },
+  {
+    tag: 'ART',
+    title: '光の森',
+    body: '画面をなぞるとホタルが生まれるインタラクティブ作品。',
+    metric: '単体テスト 100 件 ／ Canvas 2D + Web Audio',
+  },
+]
+
+describe('normalizeText / keywordTokens', () => {
+  it('大文字小文字と全角半角を吸収する', () => {
+    expect(normalizeText('Canvas ＡＰＰ')).toBe('canvas app')
+  })
+
+  it('前後・連続・全角の空白を1つの半角空白に正規化する', () => {
+    expect(normalizeText('  単体テスト　  57   件 ')).toBe('単体テスト 57 件')
+    expect(keywordTokens('　canvas　 2d ')).toEqual(['canvas', '2d'])
+  })
+
+  it('空白のみのキーワードはトークンなし', () => {
+    expect(keywordTokens('')).toEqual([])
+    expect(keywordTokens(' 　 ')).toEqual([])
+  })
+})
+
+describe('filterCases: キーワード', () => {
+  it('タイトルで探せる', () => {
+    const result = filterCases(cases, { keyword: 'おみくじ', tag: null })
+    expect(result.map((c) => c.title)).toEqual(['おみくじ'])
+  })
+
+  it('本文で探せる（大小文字を区別しない）', () => {
+    const result = filterCases(cases, { keyword: 'LOCALSTORAGE', tag: null })
+    expect(result.map((c) => c.title)).toEqual(['おみくじ'])
+  })
+
+  it('タグで探せる', () => {
+    const result = filterCases(cases, { keyword: 'game', tag: null })
+    expect(result.map((c) => c.title)).toEqual(['バグ退治シューティング'])
+  })
+
+  it('metric で探せる', () => {
+    const result = filterCases(cases, { keyword: 'web audio', tag: null })
+    expect(result.map((c) => c.title)).toEqual(['バグ退治シューティング', '光の森'])
+  })
+
+  it('空白区切りの複数キーワードは AND 条件', () => {
+    const result = filterCases(cases, { keyword: 'canvas　ホタル', tag: null })
+    expect(result.map((c) => c.title)).toEqual(['光の森'])
+  })
+
+  it('キーワードが空・空白のみなら全件返す', () => {
+    expect(filterCases(cases, { keyword: '', tag: null })).toHaveLength(4)
+    expect(filterCases(cases, { keyword: ' 　 ', tag: null })).toHaveLength(4)
+  })
+
+  it('一致しなければ0件', () => {
+    expect(filterCases(cases, { keyword: '存在しない言葉', tag: null })).toEqual([])
+  })
+})
+
+describe('filterCases: タグ絞り込み', () => {
+  it('選択したタグの実績だけを返す', () => {
+    const result = filterCases(cases, { keyword: '', tag: 'APP' })
+    expect(result.map((c) => c.title)).toEqual(['おみくじ', 'パスワード生成器'])
+  })
+
+  it('キーワードとタグは AND 条件', () => {
+    expect(filterCases(cases, { keyword: 'canvas', tag: 'ART' }).map((c) => c.title)).toEqual([
+      '光の森',
+    ])
+    expect(filterCases(cases, { keyword: 'canvas', tag: 'APP' })).toEqual([])
+  })
+
+  it('存在しないタグは0件', () => {
+    expect(filterCases(cases, { keyword: '', tag: 'RESEARCH' })).toEqual([])
+  })
+})
+
+describe('collectTags', () => {
+  it('出現順に重複なく集める', () => {
+    expect(collectTags(cases)).toEqual(['APP', 'GAME', 'ART'])
+    expect(collectTags([])).toEqual([])
+  })
+})
+
+describe('isFilterActive', () => {
+  it('初期状態では false、条件が付くと true', () => {
+    expect(isFilterActive({ keyword: '', tag: null })).toBe(false)
+    expect(isFilterActive({ keyword: '　', tag: null })).toBe(false)
+    expect(isFilterActive({ keyword: 'canvas', tag: null })).toBe(true)
+    expect(isFilterActive({ keyword: '', tag: 'APP' })).toBe(true)
+  })
+})

@@ -444,6 +444,119 @@ section.block {
   margin-top: 0.35rem;
 }
 
+/* ---------- Case filter ---------- */
+.case-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 1.8rem;
+}
+
+.case-search {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 480px;
+}
+
+.case-search-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.case-search input {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text-h);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  outline: none;
+}
+
+.case-search input::placeholder {
+  color: var(--muted);
+}
+
+.case-search input:focus-visible {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.case-tag {
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.32rem 0.85rem;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.case-tag:hover,
+.case-tag:focus-visible {
+  color: var(--text-h);
+  border-color: var(--sky);
+}
+
+.case-tag.is-active {
+  color: #0d0a1f;
+  background: linear-gradient(120deg, var(--violet), var(--sky));
+  border-color: transparent;
+}
+
+.case-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.case-reset {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--sky);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.case-reset:hover,
+.case-reset:focus-visible {
+  color: var(--text-h);
+}
+
+.case-empty {
+  border: 1px dashed var(--border);
+  border-radius: 20px;
+  padding: 2.4rem 1.6rem;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
 /* ---------- Cases ---------- */
 .cases {
   display: grid;
