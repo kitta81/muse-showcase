@@ -102,7 +102,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 13, suffix: ' つ', label: '公開中の自作Webアプリ' },
+    { to: 14, suffix: ' つ', label: '公開中の自作アプリ' },
   ]
 }
 
@@ -224,6 +224,15 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/character-counter/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/character-counter' },
+      ],
+    },
+    {
+      tag: 'CLI',
+      title: '文字数カウンターCLI',
+      body: 'Web版の文字数カウンターをターミナル向けに作ったCLIツール。ファイルや標準入力から文字数・行数・バイト数を数えます。GitHubから直接実行できる形で配布し、npx github:kitta81/character-counter-cli でそのまま使えます。',
+      metric: '単体テスト 7 件 ／ TypeScript CLI',
+      links: [
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/character-counter-cli' },
       ],
     },
     {
