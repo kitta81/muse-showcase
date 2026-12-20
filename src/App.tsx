@@ -102,7 +102,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 14, suffix: ' つ', label: '公開中の自作アプリ' },
+    { to: 15, suffix: ' つ', label: '公開中の自作アプリ' },
   ]
 }
 
@@ -233,6 +233,16 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       metric: '単体テスト 7 件 ／ TypeScript CLI',
       links: [
         { label: 'リポジトリ', href: 'https://github.com/kitta81/character-counter-cli' },
+      ],
+    },
+    {
+      tag: 'APP',
+      title: 'ランダム選択ツール',
+      body: 'TODOアプリのテンプレートから作った、候補を入力して1つ抽選するミニアプリ。候補は1行1件で入力し、件数を表示しながら抽選・再抽選・クリアができます。候補は localStorage に保存して再訪時に復元し、PWA にも対応しています。',
+      metric: '単体テスト 65 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/random-picker/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/random-picker' },
       ],
     },
     {
