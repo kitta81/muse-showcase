@@ -62,6 +62,15 @@ export function collectTags(cases: CaseFilterable[]): string[] {
   return tags
 }
 
+/** タグ（カテゴリ）ごとの実績件数を数える。存在しないタグはキーを持たない。 */
+export function countByTag(cases: CaseFilterable[]): Map<string, number> {
+  const counts = new Map<string, number>()
+  for (const caseStudy of cases) {
+    counts.set(caseStudy.tag, (counts.get(caseStudy.tag) ?? 0) + 1)
+  }
+  return counts
+}
+
 /** 絞り込み条件が初期状態（キーワードなし・全タグ）かどうか。 */
 export function isFilterActive(filter: CaseFilter): boolean {
   return keywordTokens(filter.keyword).length > 0 || filter.tag !== null
