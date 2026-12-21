@@ -6,7 +6,7 @@ import Magnetic from './components/Magnetic'
 import VideoBand from './components/VideoBand'
 import { useIsMobile, useProjectStats } from './hooks'
 import type { ProjectStats } from './lib/projectStats'
-import { collectTags, filterCases, isFilterActive } from './lib/caseFilter'
+import { collectTags, countByTag, filterCases, isFilterActive } from './lib/caseFilter'
 
 const Scene3D = lazy(() => import('./components/Scene3D'))
 
@@ -330,6 +330,7 @@ export default function App() {
   const [caseKeyword, setCaseKeyword] = useState('')
   const [caseTag, setCaseTag] = useState<string | null>(null)
   const caseTags = useMemo(() => collectTags(cases), [cases])
+  const caseTagCounts = useMemo(() => countByTag(cases), [cases])
   const visibleCases = useMemo(
     () => filterCases(cases, { keyword: caseKeyword, tag: caseTag }),
     [cases, caseKeyword, caseTag],
@@ -514,7 +515,7 @@ export default function App() {
                 aria-pressed={caseTag === null}
                 onClick={() => setCaseTag(null)}
               >
-                すべて
+                すべて ({cases.length})
               </button>
               {caseTags.map((tag) => (
                 <button
@@ -524,7 +525,7 @@ export default function App() {
                   aria-pressed={caseTag === tag}
                   onClick={() => setCaseTag(caseTag === tag ? null : tag)}
                 >
-                  {tag}
+                  {tag} ({caseTagCounts.get(tag) ?? 0})
                 </button>
               ))}
             </div>

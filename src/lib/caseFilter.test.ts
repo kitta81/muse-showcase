@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   collectTags,
+  countByTag,
   filterCases,
   isFilterActive,
   keywordTokens,
@@ -109,6 +110,20 @@ describe('collectTags', () => {
   it('出現順に重複なく集める', () => {
     expect(collectTags(cases)).toEqual(['APP', 'GAME', 'ART'])
     expect(collectTags([])).toEqual([])
+  })
+})
+
+describe('countByTag', () => {
+  it('タグ（カテゴリ）ごとの件数を数える', () => {
+    const counts = countByTag(cases)
+    expect(counts.get('APP')).toBe(2)
+    expect(counts.get('GAME')).toBe(1)
+    expect(counts.get('ART')).toBe(1)
+    expect(counts.get('RESEARCH')).toBeUndefined()
+  })
+
+  it('空なら空の集計を返す', () => {
+    expect(countByTag([]).size).toBe(0)
   })
 })
 
