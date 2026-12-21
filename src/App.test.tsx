@@ -111,10 +111,18 @@ describe('App', () => {
 
   it('実績をタグで絞り込める', () => {
     render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: 'GAME' }))
+    fireEvent.click(screen.getByRole('button', { name: 'GAME (1)' }))
     expect(screen.getByRole('heading', { name: 'バグ退治シューティング' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'おみくじ' })).not.toBeInTheDocument()
     expect(screen.getByText(/全19件中 1件を表示/)).toBeInTheDocument()
+  })
+
+  it('タグボタンにカテゴリ別件数が表示される', () => {
+    render(<App />)
+    expect(screen.getByRole('button', { name: 'すべて (19)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'APP (8)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'GAME (1)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'CLI (1)' })).toBeInTheDocument()
   })
 
   it('絞り込み結果が0件ならメッセージが出て、リセットで全件に戻る', () => {
