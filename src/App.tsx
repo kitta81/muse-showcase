@@ -102,7 +102,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 15, suffix: ' つ', label: '公開中の自作アプリ' },
+    { to: 16, suffix: ' つ', label: '公開中の自作アプリ' },
   ]
 }
 
@@ -243,6 +243,15 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/random-picker/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/random-picker' },
+      ],
+    },
+    {
+      tag: 'CLI',
+      title: 'JSON整形・検証CLI',
+      body: '標準入力やファイルのJSONを整形・検証するCLIツール。インデント幅の指定や1行への圧縮、キーの再帰的な並べ替えに加え、トップレベルキーの一覧表示やパス指定での値抽出もできます。不正なJSONは理由を表示して終了コード1で知らせます。GitHubから直接実行できる形で配布し、npx github:kitta81/json-formatter-cli でそのまま使えます。',
+      metric: '単体テスト 28 件 ／ TypeScript CLI',
+      links: [
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/json-formatter-cli' },
       ],
     },
     {
