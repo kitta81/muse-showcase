@@ -124,7 +124,7 @@ describe('App', () => {
 
   it('タグボタンにカテゴリ別件数が表示される', () => {
     render(<App />)
-    expect(screen.getByRole('button', { name: 'すべて (20)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'すべて (21)' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'APP (9)' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'GAME (1)' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'CLI (2)' })).toBeInTheDocument()
