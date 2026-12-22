@@ -102,7 +102,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 16, suffix: ' つ', label: '公開中の自作アプリ' },
+    { to: 17, suffix: ' つ', label: '公開中の自作アプリ' },
   ]
 }
 
@@ -252,6 +252,16 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       metric: '単体テスト 28 件 ／ TypeScript CLI',
       links: [
         { label: 'リポジトリ', href: 'https://github.com/kitta81/json-formatter-cli' },
+      ],
+    },
+    {
+      tag: 'APP',
+      title: '割引・割合計算ツール',
+      body: 'TODOアプリのテンプレートから作った、割引後の価格・割引額・税込価格、割引後価格からの元価格の逆算、割合・増減率を入力するたびに即計算する日常計算ツール。消費税率は10%と8%（軽減）を切り替えられ、入力は localStorage に保存して再訪時に復元し、PWA にも対応しています。',
+      metric: '単体テスト 64 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/discount-calculator/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/discount-calculator' },
       ],
     },
     {
