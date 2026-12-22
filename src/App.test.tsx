@@ -90,6 +90,8 @@ describe('App', () => {
     expect(hrefs).not.toContain('https://kitta81.github.io/character-counter-cli/')
     expect(hrefs).toContain('https://github.com/kitta81/json-formatter-cli')
     expect(hrefs).not.toContain('https://kitta81.github.io/json-formatter-cli/')
+    expect(hrefs).toContain('https://kitta81.github.io/discount-calculator/')
+    expect(hrefs).toContain('https://github.com/kitta81/discount-calculator')
     expect(hrefs).toContain('https://kitta81.github.io/random-picker/')
     expect(hrefs).toContain('https://github.com/kitta81/random-picker')
   })
