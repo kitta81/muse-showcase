@@ -7,6 +7,7 @@ import VideoBand from './components/VideoBand'
 import { useIsMobile, useProjectStats } from './hooks'
 import type { ProjectStats } from './lib/projectStats'
 import { collectTags, countByTag, filterCases, isFilterActive } from './lib/caseFilter'
+import { formatLastUpdated } from './lib/lastUpdated'
 
 const Scene3D = lazy(() => import('./components/Scene3D'))
 
@@ -603,6 +604,7 @@ export default function App() {
           </div>
           <p>このサイト自体も、Muse が構築して CI/CD で公開しています。</p>
           <p style={{ marginTop: '0.4rem' }}>Muse — Personal AI Agent</p>
+          <p style={{ marginTop: '0.4rem' }}>最終更新: {formatLastUpdated(__LAST_UPDATED__)}</p>
         </div>
       </footer>
     </MotionConfig>
