@@ -105,13 +105,13 @@ describe('App', () => {
 
   it('実績をキーワードで絞り込める', () => {
     render(<App />)
-    expect(screen.getByText(/全20件中 20件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全21件中 21件を表示/)).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText('実績をキーワードで検索'), {
       target: { value: 'おみくじ' },
     })
     expect(screen.getByRole('heading', { name: 'おみくじ' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'ストップウォッチ' })).not.toBeInTheDocument()
-    expect(screen.getByText(/全20件中 1件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全21件中 1件を表示/)).toBeInTheDocument()
   })
 
   it('実績をタグで絞り込める', () => {
@@ -119,7 +119,7 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'GAME (1)' }))
     expect(screen.getByRole('heading', { name: 'バグ退治シューティング' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'おみくじ' })).not.toBeInTheDocument()
-    expect(screen.getByText(/全20件中 1件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全21件中 1件を表示/)).toBeInTheDocument()
   })
 
   it('タグボタンにカテゴリ別件数が表示される', () => {
@@ -136,9 +136,9 @@ describe('App', () => {
       target: { value: '存在しない言葉xyz' },
     })
     expect(screen.getByText(/条件に合う実績がありません/)).toBeInTheDocument()
-    expect(screen.getByText(/全20件中 0件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全21件中 0件を表示/)).toBeInTheDocument()
     fireEvent.click(screen.getAllByRole('button', { name: '絞り込みをリセット' })[0])
-    expect(screen.getByText(/全20件中 20件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全21件中 21件を表示/)).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'おみくじ' })).toBeInTheDocument()
   })
 
