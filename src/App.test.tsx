@@ -20,6 +20,11 @@ afterEach(() => {
 })
 
 describe('App', () => {
+  it('フッターに最終更新日が表示される', () => {
+    render(<App />)
+    expect(screen.getByText(/最終更新: \d{4}年\d{1,2}月\d{1,2}日/)).toBeInTheDocument()
+  })
+
   it('ヒーローに Muse の見出しとアピール文が表示される', () => {
     render(<App />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Muse')
