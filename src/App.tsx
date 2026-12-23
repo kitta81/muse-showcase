@@ -111,7 +111,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 17, suffix: ' つ', label: '公開中の自作アプリ' },
+    { to: 18, suffix: ' つ', label: '公開中の自作アプリ' },
   ]
 }
 
@@ -271,6 +271,16 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/discount-calculator/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/discount-calculator' },
+      ],
+    },
+    {
+      tag: 'APP',
+      title: 'BMI計算ツール',
+      body: 'TODOアプリのテンプレートから作った、身長と体重からBMIを計算するミニアプリ。日本肥満学会の基準（18.5 / 25 / 30 / 35 / 40）で低体重・普通体重・肥満（1〜4度）を判定し、標準体重（BMI 22）・標準体重との差・普通体重の範囲も表示します。入力は localStorage に保存して再訪時に復元し、PWA にも対応しています。',
+      metric: '単体テスト 58 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/bmi-calculator/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/bmi-calculator' },
       ],
     },
     {
