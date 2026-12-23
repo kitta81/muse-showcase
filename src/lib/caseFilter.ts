@@ -1,5 +1,5 @@
 /**
- * 実績（ケーススタディ）の検索・タグ絞り込みロジック。
+ * 実績（ケーススタディ）の検索・タグ絞り込み・ランダム表示ロジック。
  *
  * キーワードはタイトル・本文・タグ・metric を対象に部分一致で探す。
  * 大文字小文字と空白（全角空白・連続空白・前後空白）の違いは吸収し、
@@ -74,4 +74,24 @@ export function countByTag(cases: CaseFilterable[]): Map<string, number> {
 /** 絞り込み条件が初期状態（キーワードなし・全タグ）かどうか。 */
 export function isFilterActive(filter: CaseFilter): boolean {
   return keywordTokens(filter.keyword).length > 0 || filter.tag !== null
+}
+
+/**
+ * 実績からランダムに1件選ぶ。空なら null。
+ * excludeTitle を指定し候補が2件以上ある場合は、その1件を除いて選ぶ
+ * （連続クリックで同じ実績が続かないようにするため）。
+ * random は [0, 1) を返す関数（テストで差し替え可能）。
+ */
+export function pickRandomCase<T extends { title: string }>(
+  cases: T[],
+  random: () => number = Math.random,
+  excludeTitle: string | null = null,
+): T | null {
+  if (cases.length === 0) return null
+  const candidates =
+    excludeTitle !== null && cases.length > 1
+      ? cases.filter((caseStudy) => caseStudy.title !== excludeTitle)
+      : cases
+  const index = Math.min(candidates.length - 1, Math.floor(random() * candidates.length))
+  return candidates[index]
 }
