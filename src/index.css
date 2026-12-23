@@ -518,6 +518,20 @@ section.block {
   border-color: transparent;
 }
 
+.case-random {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.case-tag:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .case-count {
   display: flex;
   flex-wrap: wrap;

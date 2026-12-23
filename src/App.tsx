@@ -6,7 +6,7 @@ import Magnetic from './components/Magnetic'
 import VideoBand from './components/VideoBand'
 import { useIsMobile, useProjectStats } from './hooks'
 import type { ProjectStats } from './lib/projectStats'
-import { collectTags, countByTag, filterCases, isFilterActive } from './lib/caseFilter'
+import { collectTags, countByTag, filterCases, isFilterActive, pickRandomCase } from './lib/caseFilter'
 import { formatLastUpdated } from './lib/lastUpdated'
 
 const Scene3D = lazy(() => import('./components/Scene3D'))
@@ -356,9 +356,19 @@ export default function App() {
     [cases, caseKeyword, caseTag],
   )
   const caseFilterActive = isFilterActive({ keyword: caseKeyword, tag: caseTag })
+  const [randomCaseTitle, setRandomCaseTitle] = useState<string | null>(null)
+  const displayedCases =
+    randomCaseTitle === null
+      ? visibleCases
+      : visibleCases.filter((caseStudy) => caseStudy.title === randomCaseTitle)
   const resetCaseFilter = () => {
     setCaseKeyword('')
     setCaseTag(null)
+    setRandomCaseTitle(null)
+  }
+  const showRandomCase = () => {
+    const picked = pickRandomCase(visibleCases, Math.random, randomCaseTitle)
+    if (picked) setRandomCaseTitle(picked.title)
   }
 
   const heroRef = useRef<HTMLElement>(null)
@@ -523,7 +533,10 @@ export default function App() {
               <input
                 type="search"
                 value={caseKeyword}
-                onChange={(e) => setCaseKeyword(e.target.value)}
+                onChange={(e) => {
+                  setCaseKeyword(e.target.value)
+                  setRandomCaseTitle(null)
+                }}
                 placeholder="キーワードで検索（例: Canvas、テスト）"
                 aria-label="実績をキーワードで検索"
               />
@@ -533,7 +546,10 @@ export default function App() {
                 type="button"
                 className={caseTag === null ? 'case-tag is-active' : 'case-tag'}
                 aria-pressed={caseTag === null}
-                onClick={() => setCaseTag(null)}
+                onClick={() => {
+                  setCaseTag(null)
+                  setRandomCaseTitle(null)
+                }}
               >
                 すべて ({cases.length})
               </button>
@@ -543,14 +559,39 @@ export default function App() {
                   type="button"
                   className={caseTag === tag ? 'case-tag is-active' : 'case-tag'}
                   aria-pressed={caseTag === tag}
-                  onClick={() => setCaseTag(caseTag === tag ? null : tag)}
+                  onClick={() => {
+                  setCaseTag(caseTag === tag ? null : tag)
+                  setRandomCaseTitle(null)
+                }}
                 >
                   {tag} ({caseTagCounts.get(tag) ?? 0})
                 </button>
               ))}
             </div>
+            <div className="case-random">
+              <button
+                type="button"
+                className="case-tag"
+                onClick={showRandomCase}
+                disabled={visibleCases.length === 0}
+              >
+                ランダムに1件表示
+              </button>
+              {randomCaseTitle !== null && (
+                <>
+                  <span>ランダム表示中: {randomCaseTitle}</span>
+                  <button
+                    type="button"
+                    className="case-reset"
+                    onClick={() => setRandomCaseTitle(null)}
+                  >
+                    ランダム表示を解除
+                  </button>
+                </>
+              )}
+            </div>
             <p className="case-count" aria-live="polite">
-              全{cases.length}件中 {visibleCases.length}件を表示
+              全{cases.length}件中 {displayedCases.length}件を表示
               {caseFilterActive && (
                 <button type="button" className="case-reset" onClick={resetCaseFilter}>
                   絞り込みをリセット
@@ -559,7 +600,7 @@ export default function App() {
             </p>
           </div>
 
-          {visibleCases.length === 0 ? (
+          {displayedCases.length === 0 ? (
             <div className="case-empty">
               <p>条件に合う実績がありません。キーワードやタグを変えてみてください。</p>
               <button type="button" className="case-reset" onClick={resetCaseFilter}>
@@ -568,7 +609,7 @@ export default function App() {
             </div>
           ) : (
           <div className="cases">
-            {visibleCases.map((c, i) => (
+            {displayedCases.map((c, i) => (
               <motion.article
                 key={c.title}
                 className="case"

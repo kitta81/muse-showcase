@@ -6,6 +6,7 @@ import {
   isFilterActive,
   keywordTokens,
   normalizeText,
+  pickRandomCase,
   type CaseFilterable,
 } from './caseFilter'
 
@@ -133,5 +134,25 @@ describe('isFilterActive', () => {
     expect(isFilterActive({ keyword: '　', tag: null })).toBe(false)
     expect(isFilterActive({ keyword: 'canvas', tag: null })).toBe(true)
     expect(isFilterActive({ keyword: '', tag: 'APP' })).toBe(true)
+  })
+})
+
+describe('pickRandomCase', () => {
+  it('乱数に応じて1件選ぶ', () => {
+    expect(pickRandomCase(cases, () => 0)?.title).toBe('おみくじ')
+    expect(pickRandomCase(cases, () => 0.5)?.title).toBe('バグ退治シューティング')
+    expect(pickRandomCase(cases, () => 0.999)?.title).toBe('光の森')
+  })
+
+  it('空なら null', () => {
+    expect(pickRandomCase([], () => 0)).toBeNull()
+  })
+
+  it('excludeTitle を除いて選ぶ（連続で同じにならない）', () => {
+    expect(pickRandomCase(cases, () => 0, 'おみくじ')?.title).toBe('パスワード生成器')
+  })
+
+  it('候補が1件だけなら excludeTitle があってもその1件を返す', () => {
+    expect(pickRandomCase([cases[0]], () => 0, 'おみくじ')?.title).toBe('おみくじ')
   })
 })

@@ -147,6 +147,24 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'おみくじ' })).toBeInTheDocument()
   })
 
+  it('ランダム表示ボタンで実績が1件だけ表示され、解除で全件に戻る', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'ランダムに1件表示' }))
+    expect(screen.getByText(/ランダム表示中:/)).toBeInTheDocument()
+    expect(screen.getByText(/全21件中 1件を表示/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'ランダム表示を解除' }))
+    expect(screen.queryByText(/ランダム表示中:/)).not.toBeInTheDocument()
+    expect(screen.getByText(/全21件中 21件を表示/)).toBeInTheDocument()
+  })
+
+  it('絞り込み結果が0件のときランダム表示ボタンは押せない', () => {
+    render(<App />)
+    fireEvent.change(screen.getByLabelText('実績をキーワードで検索'), {
+      target: { value: '存在しない言葉xyz' },
+    })
+    expect(screen.getByRole('button', { name: 'ランダムに1件表示' })).toBeDisabled()
+  })
+
   it('Heroに背景動画とスクロールプログレスバーが表示される', () => {
     const { container } = render(<App />)
     const video = container.querySelector('video.hero-video')
