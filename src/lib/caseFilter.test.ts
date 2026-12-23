@@ -7,6 +7,7 @@ import {
   keywordTokens,
   normalizeText,
   pickRandomCase,
+  sortCases,
   type CaseFilterable,
 } from './caseFilter'
 
@@ -154,5 +155,36 @@ describe('pickRandomCase', () => {
 
   it('候補が1件だけなら excludeTitle があってもその1件を返す', () => {
     expect(pickRandomCase([cases[0]], () => 0, 'おみくじ')?.title).toBe('おみくじ')
+  })
+})
+
+describe('sortCases', () => {
+  it('古い順は登録順のまま返す', () => {
+    expect(sortCases(cases, 'oldest').map((c) => c.title)).toEqual([
+      'おみくじ',
+      'パスワード生成器',
+      'バグ退治シューティング',
+      '光の森',
+    ])
+  })
+
+  it('新しい順は登録順の逆順を返す', () => {
+    expect(sortCases(cases, 'newest').map((c) => c.title)).toEqual([
+      '光の森',
+      'バグ退治シューティング',
+      'パスワード生成器',
+      'おみくじ',
+    ])
+  })
+
+  it('元の配列を変更しない', () => {
+    const original = [...cases]
+    sortCases(cases, 'newest')
+    expect(cases).toEqual(original)
+  })
+
+  it('空でも空を返す', () => {
+    expect(sortCases([], 'newest')).toEqual([])
+    expect(sortCases([], 'oldest')).toEqual([])
   })
 })

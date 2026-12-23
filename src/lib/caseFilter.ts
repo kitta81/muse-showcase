@@ -1,5 +1,5 @@
 /**
- * 実績（ケーススタディ）の検索・タグ絞り込み・ランダム表示ロジック。
+ * 実績（ケーススタディ）の検索・タグ絞り込み・ランダム表示・並び順ロジック。
  *
  * キーワードはタイトル・本文・タグ・metric を対象に部分一致で探す。
  * 大文字小文字と空白（全角空白・連続空白・前後空白）の違いは吸収し、
@@ -94,4 +94,15 @@ export function pickRandomCase<T extends { title: string }>(
       : cases
   const index = Math.min(candidates.length - 1, Math.floor(random() * candidates.length))
   return candidates[index]
+}
+
+/** 実績の並び順。登録順（古い順）か、その逆順（新しい順）か。 */
+export type CaseSortOrder = 'oldest' | 'newest'
+
+/**
+ * 実績を並び替える。元の配列は変更しない。
+ * 'oldest' は登録順のまま、'newest' はその逆順を返す。
+ */
+export function sortCases<T>(cases: T[], order: CaseSortOrder): T[] {
+  return order === 'newest' ? [...cases].reverse() : [...cases]
 }

@@ -6,7 +6,15 @@ import Magnetic from './components/Magnetic'
 import VideoBand from './components/VideoBand'
 import { useIsMobile, useProjectStats } from './hooks'
 import type { ProjectStats } from './lib/projectStats'
-import { collectTags, countByTag, filterCases, isFilterActive, pickRandomCase } from './lib/caseFilter'
+import {
+  collectTags,
+  countByTag,
+  filterCases,
+  isFilterActive,
+  pickRandomCase,
+  sortCases,
+  type CaseSortOrder,
+} from './lib/caseFilter'
 import { formatLastUpdated } from './lib/lastUpdated'
 
 const Scene3D = lazy(() => import('./components/Scene3D'))
@@ -351,9 +359,10 @@ export default function App() {
   const [caseTag, setCaseTag] = useState<string | null>(null)
   const caseTags = useMemo(() => collectTags(cases), [cases])
   const caseTagCounts = useMemo(() => countByTag(cases), [cases])
+  const [caseOrder, setCaseOrder] = useState<CaseSortOrder>('oldest')
   const visibleCases = useMemo(
-    () => filterCases(cases, { keyword: caseKeyword, tag: caseTag }),
-    [cases, caseKeyword, caseTag],
+    () => sortCases(filterCases(cases, { keyword: caseKeyword, tag: caseTag }), caseOrder),
+    [cases, caseKeyword, caseTag, caseOrder],
   )
   const caseFilterActive = isFilterActive({ keyword: caseKeyword, tag: caseTag })
   const [randomCaseTitle, setRandomCaseTitle] = useState<string | null>(null)
@@ -567,6 +576,25 @@ export default function App() {
                   {tag} ({caseTagCounts.get(tag) ?? 0})
                 </button>
               ))}
+            </div>
+            <div className="case-sort" role="group" aria-label="並び順">
+              <span className="case-sort-label">並び順</span>
+              <button
+                type="button"
+                className={caseOrder === 'oldest' ? 'case-tag is-active' : 'case-tag'}
+                aria-pressed={caseOrder === 'oldest'}
+                onClick={() => setCaseOrder('oldest')}
+              >
+                古い順
+              </button>
+              <button
+                type="button"
+                className={caseOrder === 'newest' ? 'case-tag is-active' : 'case-tag'}
+                aria-pressed={caseOrder === 'newest'}
+                onClick={() => setCaseOrder('newest')}
+              >
+                新しい順
+              </button>
             </div>
             <div className="case-random">
               <button
