@@ -165,6 +165,19 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'ランダムに1件表示' })).toBeDisabled()
   })
 
+  it('並び順を新しい順／古い順に切り替えられる', () => {
+    const { container } = render(<App />)
+    const caseTitles = () =>
+      [...container.querySelectorAll('#results .case h3')].map((h) => h.textContent)
+    expect(caseTitles()[0]).toBe('TODOアプリ開発')
+    expect(caseTitles().at(-1)).toBe('定期作業の自動化')
+    fireEvent.click(screen.getByRole('button', { name: '新しい順' }))
+    expect(caseTitles()[0]).toBe('定期作業の自動化')
+    expect(caseTitles().at(-1)).toBe('TODOアプリ開発')
+    fireEvent.click(screen.getByRole('button', { name: '古い順' }))
+    expect(caseTitles()[0]).toBe('TODOアプリ開発')
+  })
+
   it('Heroに背景動画とスクロールプログレスバーが表示される', () => {
     const { container } = render(<App />)
     const video = container.querySelector('video.hero-video')
