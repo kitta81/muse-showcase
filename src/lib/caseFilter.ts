@@ -106,3 +106,8 @@ export type CaseSortOrder = 'oldest' | 'newest'
 export function sortCases<T>(cases: T[], order: CaseSortOrder): T[] {
   return order === 'newest' ? [...cases].reverse() : [...cases]
 }
+
+/** 最も古い実績（登録順の先頭）を返す。空なら null。 */
+export function oldestCase<T>(cases: T[]): T | null {
+  return cases.length === 0 ? null : cases[0]
+}
