@@ -57,6 +57,7 @@ describe('App', () => {
       '文字数カウンターCLI',
       'JSON整形・検証CLI',
       'BMI計算ツール',
+      '色コード変換ツール',
       'バグ退治シューティング',
       'リリース自動化',
       '品質管理とAIレビュー',
@@ -102,6 +103,8 @@ describe('App', () => {
     expect(hrefs).toContain('https://github.com/kitta81/random-picker')
     expect(hrefs).toContain('https://kitta81.github.io/bmi-calculator/')
     expect(hrefs).toContain('https://github.com/kitta81/bmi-calculator')
+    expect(hrefs).toContain('https://kitta81.github.io/color-converter/')
+    expect(hrefs).toContain('https://github.com/kitta81/color-converter')
   })
 
   it('実績の数字は取得できない場合フォールバック値で表示される', () => {
@@ -113,13 +116,13 @@ describe('App', () => {
 
   it('実績をキーワードで絞り込める', () => {
     render(<App />)
-    expect(screen.getByText(/全22件中 22件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全23件中 23件を表示/)).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText('実績をキーワードで検索'), {
       target: { value: 'おみくじ' },
     })
     expect(screen.getByRole('heading', { name: 'おみくじ' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'ストップウォッチ' })).not.toBeInTheDocument()
-    expect(screen.getByText(/全22件中 1件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全23件中 1件を表示/)).toBeInTheDocument()
   })
 
   it('実績をタグで絞り込める', () => {
@@ -127,13 +130,13 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'GAME (1)' }))
     expect(screen.getByRole('heading', { name: 'バグ退治シューティング' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'おみくじ' })).not.toBeInTheDocument()
-    expect(screen.getByText(/全22件中 1件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全23件中 1件を表示/)).toBeInTheDocument()
   })
 
   it('タグボタンにカテゴリ別件数が表示される', () => {
     render(<App />)
-    expect(screen.getByRole('button', { name: 'すべて (22)' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'APP (10)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'すべて (23)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'APP (11)' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'GAME (1)' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'CLI (2)' })).toBeInTheDocument()
   })
@@ -144,9 +147,9 @@ describe('App', () => {
       target: { value: '存在しない言葉xyz' },
     })
     expect(screen.getByText(/条件に合う実績がありません/)).toBeInTheDocument()
-    expect(screen.getByText(/全22件中 0件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全23件中 0件を表示/)).toBeInTheDocument()
     fireEvent.click(screen.getAllByRole('button', { name: '絞り込みをリセット' })[0])
-    expect(screen.getByText(/全22件中 22件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全23件中 23件を表示/)).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'おみくじ' })).toBeInTheDocument()
   })
 
@@ -154,10 +157,10 @@ describe('App', () => {
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: 'ランダムに1件表示' }))
     expect(screen.getByText(/ランダム表示中:/)).toBeInTheDocument()
-    expect(screen.getByText(/全22件中 1件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全23件中 1件を表示/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'ランダム表示を解除' }))
     expect(screen.queryByText(/ランダム表示中:/)).not.toBeInTheDocument()
-    expect(screen.getByText(/全22件中 22件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全23件中 23件を表示/)).toBeInTheDocument()
   })
 
   it('絞り込み結果が0件のときランダム表示ボタンは押せない', () => {

@@ -111,7 +111,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 18, suffix: ' つ', label: '公開中の自作アプリ' },
+    { to: 19, suffix: ' つ', label: '公開中の自作アプリ' },
   ]
 }
 
@@ -281,6 +281,16 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/bmi-calculator/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/bmi-calculator' },
+      ],
+    },
+    {
+      tag: 'APP',
+      title: '色コード変換ツール',
+      body: 'TODOアプリのテンプレートから作った、HEXとRGBを相互に変換するミニアプリ。#RGB の短縮形や # 省略・大文字小文字にも対応し、色プレビューとHEX / RGBのコピー、不正入力のエラー表示も備えます。入力は localStorage に保存して再訪時に復元し、PWA にも対応しています。',
+      metric: '単体テスト 63 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/color-converter/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/color-converter' },
       ],
     },
     {
