@@ -6,6 +6,7 @@ import {
   isFilterActive,
   keywordTokens,
   normalizeText,
+  oldestCase,
   pickRandomCase,
   sortCases,
   type CaseFilterable,
@@ -186,5 +187,15 @@ describe('sortCases', () => {
   it('空でも空を返す', () => {
     expect(sortCases([], 'newest')).toEqual([])
     expect(sortCases([], 'oldest')).toEqual([])
+  })
+})
+
+describe('oldestCase', () => {
+  it('登録順の先頭（最も古い実績）を返す', () => {
+    expect(oldestCase(cases)?.title).toBe('おみくじ')
+  })
+
+  it('空なら null', () => {
+    expect(oldestCase([])).toBeNull()
   })
 })

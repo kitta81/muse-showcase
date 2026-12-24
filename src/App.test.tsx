@@ -133,6 +133,11 @@ describe('App', () => {
     expect(screen.getByText(/全23件中 1件を表示/)).toBeInTheDocument()
   })
 
+  it('最も古い実績が表示される', () => {
+    render(<App />)
+    expect(screen.getByText(/最も古い実績: TODOアプリ開発（DEVELOPMENT）/)).toBeInTheDocument()
+  })
+
   it('実績タグの種類数が表示される', () => {
     render(<App />)
     expect(screen.getByText(/タグは全12種類/)).toBeInTheDocument()

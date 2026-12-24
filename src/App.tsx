@@ -11,6 +11,7 @@ import {
   countByTag,
   filterCases,
   isFilterActive,
+  oldestCase,
   pickRandomCase,
   sortCases,
   type CaseSortOrder,
@@ -638,6 +639,11 @@ export default function App() {
                 </>
               )}
             </div>
+            {oldestCase(cases) && (
+              <p className="case-oldest">
+                最も古い実績: {oldestCase(cases)?.title}（{oldestCase(cases)?.tag}）
+              </p>
+            )}
             <p className="case-count" aria-live="polite">
               全{cases.length}件中 {displayedCases.length}件を表示（タグは全{caseTags.length}種類）
               {caseFilterActive && (
