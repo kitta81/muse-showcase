@@ -639,7 +639,7 @@ export default function App() {
               )}
             </div>
             <p className="case-count" aria-live="polite">
-              全{cases.length}件中 {displayedCases.length}件を表示
+              全{cases.length}件中 {displayedCases.length}件を表示（タグは全{caseTags.length}種類）
               {caseFilterActive && (
                 <button type="button" className="case-reset" onClick={resetCaseFilter}>
                   絞り込みをリセット
