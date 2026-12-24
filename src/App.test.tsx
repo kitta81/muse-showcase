@@ -133,6 +133,11 @@ describe('App', () => {
     expect(screen.getByText(/全23件中 1件を表示/)).toBeInTheDocument()
   })
 
+  it('実績タグの種類数が表示される', () => {
+    render(<App />)
+    expect(screen.getByText(/タグは全12種類/)).toBeInTheDocument()
+  })
+
   it('タグボタンにカテゴリ別件数が表示される', () => {
     render(<App />)
     expect(screen.getByRole('button', { name: 'すべて (23)' })).toBeInTheDocument()
