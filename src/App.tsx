@@ -112,7 +112,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 19, suffix: ' つ', label: '公開中の自作アプリ' },
+    { to: 20, suffix: ' つ', label: '公開中の自作アプリ' },
   ]
 }
 
@@ -292,6 +292,16 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/color-converter/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/color-converter' },
+      ],
+    },
+    {
+      tag: 'APP',
+      title: '年齢・日数計算ツール',
+      body: 'TODOアプリのテンプレートから作った、生年月日から年齢と経過日数を計算するミニアプリ。基準日（初期値は今日）時点の満年齢を「◯歳◯か月◯日」で表示し、経過日数・経過週数・次の誕生日までの日数も計算します。うるう日生まれは平年は3月1日を誕生日として扱い、結果のコピーにも対応。入力は localStorage に保存して再訪時に復元し、PWA にも対応しています。',
+      metric: '単体テスト 62 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/age-calculator/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/age-calculator' },
       ],
     },
     {
