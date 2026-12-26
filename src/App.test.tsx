@@ -201,6 +201,11 @@ describe('App', () => {
     expect(caseTitles()[0]).toBe('TODOアプリ開発')
   })
 
+  it('実績の年月別件数が表示される', () => {
+    render(<App />)
+    expect(screen.getByText(/年月別件数: 2026年12月 24件/)).toBeInTheDocument()
+  })
+
   it('Heroに背景動画とスクロールプログレスバーが表示される', () => {
     const { container } = render(<App />)
     const video = container.querySelector('video.hero-video')

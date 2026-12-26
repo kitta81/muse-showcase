@@ -9,6 +9,8 @@
 
 export interface CaseFilterable {
   tag: string
+  /** 実績を公開した年月（'YYYY-MM'）。年月別件数の集計に使う。 */
+  month?: string
   title: string
   body: string
   metric: string
@@ -110,4 +112,25 @@ export function sortCases<T>(cases: T[], order: CaseSortOrder): T[] {
 /** 最も古い実績（登録順の先頭）を返す。空なら null。 */
 export function oldestCase<T>(cases: T[]): T | null {
   return cases.length === 0 ? null : cases[0]
+}
+
+/** 年月（'YYYY-MM'）ごとの実績件数を、年月の昇順で返す。month 未設定の実績は数えない。 */
+export function countByMonth(
+  cases: { month?: string }[],
+): { month: string; count: number }[] {
+  const counts = new Map<string, number>()
+  for (const caseStudy of cases) {
+    if (!caseStudy.month) continue
+    counts.set(caseStudy.month, (counts.get(caseStudy.month) ?? 0) + 1)
+  }
+  return [...counts.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([month, count]) => ({ month, count }))
+}
+
+/** 'YYYY-MM' を「YYYY年M月」表示に整形する。形式が不正ならそのまま返す。 */
+export function formatMonth(month: string): string {
+  const match = month.match(/^(\d{4})-(\d{2})$/)
+  if (!match) return month
+  return `${match[1]}年${Number(match[2])}月`
 }
