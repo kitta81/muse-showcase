@@ -115,7 +115,7 @@ function buildStats(project: ProjectStats) {
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 20, suffix: ' つ', label: '公開中の自作アプリ' },
+    { to: 21, suffix: ' つ', label: '公開中の自作アプリ' },
   ]
 }
 
@@ -325,6 +325,17 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/age-calculator/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/age-calculator' },
+      ],
+    },
+    {
+      tag: 'APP',
+      month: '2026-12',
+      title: '割り勘計算ツール',
+      body: 'TODOアプリのテンプレートから作った、合計金額と人数から1人あたりを計算するミニアプリ。端数は1 / 10 / 100 / 500 / 1000円単位で切り上げを選べ、集まる金額と余りも表示します。結果のコピーにも対応し、入力は localStorage に保存して再訪時に復元、PWA にも対応しています。',
+      metric: '単体テスト 64 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/bill-splitter/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/bill-splitter' },
       ],
     },
     {
