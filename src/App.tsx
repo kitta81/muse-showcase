@@ -1,4 +1,4 @@
-import { Suspense, lazy, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { MotionConfig, motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import Counter from './components/Counter'
 import HeroVideo from './components/HeroVideo'
@@ -438,17 +438,23 @@ export default function App() {
     setTitlesCopyState('idle')
   }
   const [titlesCopyState, setTitlesCopyState] = useState<'idle' | 'done' | 'failed'>('idle')
+  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(
+    () => () => {
+      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current)
+    },
+    [],
+  )
   const copyCaseTitles = async () => {
-    if (!navigator.clipboard) {
-      setTitlesCopyState('failed')
-      return
-    }
+    if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current)
     try {
+      if (!navigator.clipboard) throw new Error('clipboard unavailable')
       await navigator.clipboard.writeText(formatCaseTitles(displayedCases))
       setTitlesCopyState('done')
     } catch {
       setTitlesCopyState('failed')
     }
+    copyTimeoutRef.current = setTimeout(() => setTitlesCopyState('idle'), 2000)
   }
   const showRandomCase = () => {
     const picked = pickRandomCase(visibleCases, Math.random, randomCaseTitle)

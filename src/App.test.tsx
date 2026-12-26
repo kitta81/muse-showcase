@@ -208,9 +208,9 @@ describe('App', () => {
 
   it('表示中の実績タイトル一覧をコピーできる', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
-    Object.defineProperty(navigator, 'clipboard', {
-      value: { writeText },
-      configurable: true,
+    vi.stubGlobal('navigator', {
+      ...globalThis.navigator,
+      clipboard: { writeText },
     })
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: '表示中の実績タイトル一覧をコピー' }))
