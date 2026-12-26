@@ -1,4 +1,4 @@
-import { Suspense, lazy, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { MotionConfig, motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import Counter from './components/Counter'
 import HeroVideo from './components/HeroVideo'
@@ -10,6 +10,7 @@ import {
   collectTags,
   countByMonth,
   countByTag,
+  formatCaseTitles,
   formatMonth,
   filterCases,
   isFilterActive,
@@ -434,6 +435,26 @@ export default function App() {
     setCaseKeyword('')
     setCaseTag(null)
     setRandomCaseTitle(null)
+    setTitlesCopyState('idle')
+  }
+  const [titlesCopyState, setTitlesCopyState] = useState<'idle' | 'done' | 'failed'>('idle')
+  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(
+    () => () => {
+      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current)
+    },
+    [],
+  )
+  const copyCaseTitles = async () => {
+    if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current)
+    try {
+      if (!navigator.clipboard) throw new Error('clipboard unavailable')
+      await navigator.clipboard.writeText(formatCaseTitles(displayedCases))
+      setTitlesCopyState('done')
+    } catch {
+      setTitlesCopyState('failed')
+    }
+    copyTimeoutRef.current = setTimeout(() => setTitlesCopyState('idle'), 2000)
   }
   const showRandomCase = () => {
     const picked = pickRandomCase(visibleCases, Math.random, randomCaseTitle)
@@ -691,6 +712,20 @@ export default function App() {
                 最も古い実績: {oldestCase(cases)?.title}（{oldestCase(cases)?.tag}）
               </p>
             )}
+            <div className="case-copy">
+              <button
+                type="button"
+                className="case-tag"
+                onClick={() => void copyCaseTitles()}
+                disabled={displayedCases.length === 0}
+              >
+                {titlesCopyState === 'done'
+                  ? 'タイトル一覧をコピーしました'
+                  : titlesCopyState === 'failed'
+                    ? 'コピーできませんでした'
+                    : '表示中の実績タイトル一覧をコピー'}
+              </button>
+            </div>
             <p className="case-count" aria-live="polite">
               全{cases.length}件中 {displayedCases.length}件を表示（タグは全{caseTags.length}種類）
               {caseFilterActive && (
