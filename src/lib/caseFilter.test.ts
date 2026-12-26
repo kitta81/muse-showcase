@@ -226,6 +226,8 @@ describe('countByMonth / formatMonth', () => {
   it('YYYY-MM を YYYY年M月 に整形し、不正な形式はそのまま返す', () => {
     expect(formatMonth('2026-12')).toBe('2026年12月')
     expect(formatMonth('2027-01')).toBe('2027年1月')
+    expect(formatMonth('2026-13')).toBe('2026-13')
+    expect(formatMonth('2026-00')).toBe('2026-00')
     expect(formatMonth('不明')).toBe('不明')
   })
 })

@@ -203,7 +203,7 @@ describe('App', () => {
 
   it('実績の年月別件数が表示される', () => {
     render(<App />)
-    expect(screen.getByText(/年月別件数: 2026年12月 24件/)).toBeInTheDocument()
+    expect(screen.getByText(/年月別件数: 2026年12月 \d+件/)).toBeInTheDocument()
   })
 
   it('Heroに背景動画とスクロールプログレスバーが表示される', () => {

@@ -130,7 +130,7 @@ export function countByMonth(
 
 /** 'YYYY-MM' を「YYYY年M月」表示に整形する。形式が不正ならそのまま返す。 */
 export function formatMonth(month: string): string {
-  const match = month.match(/^(\d{4})-(\d{2})$/)
+  const match = month.match(/^(\d{4})-(0[1-9]|1[0-2])$/)
   if (!match) return month
   return `${match[1]}年${Number(match[2])}月`
 }
