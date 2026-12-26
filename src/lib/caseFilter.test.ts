@@ -5,6 +5,7 @@ import {
   countByTag,
   formatMonth,
   filterCases,
+  formatCaseTitles,
   isFilterActive,
   keywordTokens,
   normalizeText,
@@ -229,5 +230,17 @@ describe('countByMonth / formatMonth', () => {
     expect(formatMonth('2026-13')).toBe('2026-13')
     expect(formatMonth('2026-00')).toBe('2026-00')
     expect(formatMonth('不明')).toBe('不明')
+  })
+})
+
+describe('formatCaseTitles', () => {
+  it('タイトルを1行1件で並べる', () => {
+    expect(formatCaseTitles([{ title: 'おみくじ' }, { title: '光の森' }])).toBe(
+      'おみくじ\n光の森',
+    )
+  })
+
+  it('空なら空文字を返す', () => {
+    expect(formatCaseTitles([])).toBe('')
   })
 })

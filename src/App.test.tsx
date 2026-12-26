@@ -206,6 +206,20 @@ describe('App', () => {
     expect(screen.getByText(/年月別件数: 2026年12月 \d+件/)).toBeInTheDocument()
   })
 
+  it('表示中の実績タイトル一覧をコピーできる', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    })
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: '表示中の実績タイトル一覧をコピー' }))
+    expect(await screen.findByText('タイトル一覧をコピーしました')).toBeInTheDocument()
+    const copied = writeText.mock.calls[0][0] as string
+    expect(copied.split('\n')[0]).toBe('TODOアプリ開発')
+    expect(copied).toContain('おみくじ')
+  })
+
   it('Heroに背景動画とスクロールプログレスバーが表示される', () => {
     const { container } = render(<App />)
     const video = container.querySelector('video.hero-video')

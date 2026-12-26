@@ -519,7 +519,8 @@ section.block {
 }
 
 .case-sort,
-.case-random {
+.case-random,
+.case-copy {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

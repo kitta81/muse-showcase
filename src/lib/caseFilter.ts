@@ -134,3 +134,8 @@ export function formatMonth(month: string): string {
   if (!match) return month
   return `${match[1]}年${Number(match[2])}月`
 }
+
+/** 実績タイトル一覧をコピー用のテキスト（1行1件）に整形する。空なら空文字。 */
+export function formatCaseTitles(cases: { title: string }[]): string {
+  return cases.map((caseStudy) => caseStudy.title).join('\n')
+}
