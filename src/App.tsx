@@ -8,7 +8,9 @@ import { useIsMobile, useProjectStats } from './hooks'
 import type { ProjectStats } from './lib/projectStats'
 import {
   collectTags,
+  countByMonth,
   countByTag,
+  formatMonth,
   filterCases,
   isFilterActive,
   oldestCase,
@@ -118,6 +120,8 @@ function buildStats(project: ProjectStats) {
 
 type CaseStudy = {
   tag: string
+  /** 実績を公開した年月（'YYYY-MM'）。 */
+  month: string
   title: string
   body: string
   metric: string
@@ -128,6 +132,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
   return [
     {
       tag: 'DEVELOPMENT',
+      month: '2026-12',
       title: 'TODOアプリ開発',
       body: `React + TypeScript 化から、Issue・PR・AIレビュー（Gemini Code Assist）・テスト・CI/CD まで実運用の流れで構築。サブタスクや複数リストなど、機能追加を継続的に回しています。v0.6.0 ではバックエンドを導入し、Supabase（PostgreSQL + RLS）と Google ログインを追加。ログインするとアカウント単位でクラウド同期し、未ログイン時は localStorage のみで動作します。あわせて App.tsx を domain / hooks / components へ分割する大規模リファクタも実施しました。v0.8.0 で Sentry によるエラー監視、v0.9.0 で GitHub Actions による30分間隔の死活監視（公開中の3サイトが対象で、ダウン時は Issue を自動作成し、復旧時に自動で閉じる）が稼働し始め、運用面も整いました。v0.10.0 ではテンプレートリポジトリ化し、手順書（docs/template.md）と初期化スクリプト、開発環境の再現性整備、AIツール向けの入口ファイルまで『型』として整備。最新版 ${project.todoVersion} では TypeScript 7 をサイドバイサイド方式（型チェックは TS 7、Lint は TS 6 の API）で導入し、周辺ツールの対応を待たずに最新コンパイラへ移行しています。`,
       metric: `単体テスト ${project.todoTests} 件 ／ カバレッジ 90% ゲート`,
@@ -138,6 +143,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
   },
     {
       tag: 'DASHBOARD',
+      month: '2026-12',
       title: 'TODOアプリ開発ダッシュボード',
       body: 'TODOアプリ（kitta81/todo-app）の開発状況を GitHub API から取得して可視化するダッシュボード。最新バージョン、総リリース数、累計マージPR数、クローズ済みIssue数、CI成功率、CI平均所要時間の KPI に加え、週ごとのマージPR数グラフ、CI実行結果の推移、リリースのタイムライン、最近のPR一覧を表示します。さらに、PRの平均リードタイムやIssueの平均クローズ日数といったリードタイム系の指標、PRサイズとレビューコメント数、テスト数・カバレッジの推移グラフも表示します。データはブラウザから API を取得し、localStorage にキャッシュして表示します。',
       metric: '単体テスト 33 件 ／ GitHub API + Mantine',
@@ -148,6 +154,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'TEMPLATE',
+      month: '2026-12',
       title: '読書記録アプリ',
       body: 'TODOアプリをテンプレートリポジトリとして生成した、最初の派生アプリ。本の登録（タイトル・著者）に、読みたい／読書中／読了の状態管理、★1〜5の評価、読了日、一言感想の記録ができ、検索・状態フィルタ、状態別の冊数と今年の読了数の統計を表示します。データは localStorage に保存し、JSON のエクスポート／インポート、ダークモード、PWA に対応。CI、CodeQL、メトリクス履歴、死活監視、ブランチ保護、Gemini レビューといったテンプレート由来の土台をそのまま継承しています。',
       metric: `単体テスト ${project.readingTests} 件 ／ カバレッジ 90% ゲート`,
@@ -158,6 +165,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'APP',
+      month: '2026-12',
       title: 'FF7風ポモドーロタイマー',
       body: 'TODOアプリのテンプレートから作った、1997年版『ファイナルファンタジーVII』のUIを再現した Materia UI 製のポモドーロタイマー。集中時間の進行を ATB ゲージ風に表示し、集中セッションが終わると Limit Break 演出と効果音で知らせます。集中・休憩・長い休憩の時間は変更でき、セッション数と集中時間は localStorage に記録します。',
       metric: '単体テスト 94 件 ／ カバレッジ 90% ゲート',
@@ -168,6 +176,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'ART',
+      month: '2026-12',
       title: '光の森',
       body: '画面をなぞるとホタルが生まれ、光と音が重なるインタラクティブ作品。なぞった軌跡に沿ってホタルが舞い、ふわりと漂いながら明滅して、ゆっくり消えていく。なぞるたびに Web Audio API でペンタトニックの短いトーンが重なり、サウンドのオン・オフを切り替えられる。背景は深い緑から黒へのグラデーションに木々のシルエットを重ねた暗い森で、保存するのはサウンド設定のみ。PWA にも対応している。',
       metric: '単体テスト 100 件 ／ Canvas 2D + Web Audio',
@@ -178,6 +187,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'APP',
+      month: '2026-12',
       title: 'カウントダウンタイマー',
       body: 'TODOアプリのテンプレートから作った、目標日時までの残り時間を表示するミニアプリ。タイトルと目標日時を登録すると「あと○日 ○時間 ○分 ○秒」を1秒ごとにリアルタイム表示し、期限を過ぎると終了表示に切り替わります。複数のカウントダウンを期限の近い順に並べて管理でき、データは localStorage に保存して再訪時に復元します。PWA にも対応しています。',
       metric: '単体テスト 60 件 ／ カバレッジ 90% ゲート',
@@ -188,6 +198,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'APP',
+      month: '2026-12',
       title: 'おみくじ',
       body: 'TODOアプリのテンプレートから作った、今日の運勢を引くミニアプリ。ボタンを押すと総合運勢（大吉・中吉・小吉・吉・末吉・凶）を重み付きで抽選し、運勢ごとの一言メッセージと、仕事運・金運・健康運・恋愛運の項目別運勢を表示します。引いた結果は履歴として localStorage に保存し、直近の結果を再訪時に復元します。PWA にも対応しています。',
       metric: '単体テスト 57 件 ／ カバレッジ 90% ゲート',
@@ -198,6 +209,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'APP',
+      month: '2026-12',
       title: 'パスワード生成器',
       body: 'TODOアプリのテンプレートから作った、ランダムパスワードを生成するミニアプリ。長さ（8〜64文字）と文字種（小文字・大文字・数字・記号）を選ぶと、暗号学的に安全な乱数（crypto.getRandomValues）で生成し、強度の目安も表示します。生成したパスワードは保存せず、設定だけを localStorage に残します。PWA にも対応しています。',
       metric: '単体テスト 70 件 ／ カバレッジ 90% ゲート',
@@ -208,6 +220,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'APP',
+      month: '2026-12',
       title: '単位変換ツール',
       body: 'TODOアプリのテンプレートから作った、長さ・重さ・温度など8カテゴリ57単位を変換できるミニアプリ。数値を入力すると変換先の単位で即座に結果を表示し、変換元と変換先の入れ替えや結果のコピーにも対応します。設定は localStorage に保存して再訪時に復元し、PWA にも対応しています。',
       metric: '単体テスト 100 件 ／ カバレッジ 90% ゲート',
@@ -218,6 +231,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'APP',
+      month: '2026-12',
       title: 'ストップウォッチ',
       body: 'TODOアプリのテンプレートから作った、ラップ記録付きのストップウォッチ。計測の開始・一時停止・再開・リセットに加え、計測中にラップを記録して一覧で確認できます。PWA にも対応しています。',
       metric: '単体テスト 79 件 ／ カバレッジ 90% ゲート',
@@ -228,6 +242,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'APP',
+      month: '2026-12',
       title: '文字数カウンター',
       body: 'TODOアプリのテンプレートから作った、入力したテキストの文字数を数えるミニアプリ。文字数に加えて行数・段落・単語・文・UTF-8バイト数・原稿用紙換算までまとめて表示します。PWA にも対応しています。',
       metric: '単体テスト 67 件 ／ カバレッジ 90% ゲート',
@@ -238,6 +253,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'CLI',
+      month: '2026-12',
       title: '文字数カウンターCLI',
       body: 'Web版の文字数カウンターをターミナル向けに作ったCLIツール。ファイルや標準入力から文字数・行数・バイト数を数えます。GitHubから直接実行できる形で配布し、npx github:kitta81/character-counter-cli でそのまま使えます。',
       metric: '単体テスト 7 件 ／ TypeScript CLI',
@@ -247,6 +263,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'APP',
+      month: '2026-12',
       title: 'ランダム選択ツール',
       body: 'TODOアプリのテンプレートから作った、候補を入力して1つ抽選するミニアプリ。候補は1行1件で入力し、件数を表示しながら抽選・再抽選・クリアができます。候補は localStorage に保存して再訪時に復元し、PWA にも対応しています。',
       metric: '単体テスト 65 件 ／ カバレッジ 90% ゲート',
@@ -257,6 +274,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'CLI',
+      month: '2026-12',
       title: 'JSON整形・検証CLI',
       body: '標準入力やファイルのJSONを整形・検証するCLIツール。インデント幅の指定や1行への圧縮、キーの再帰的な並べ替えに加え、トップレベルキーの一覧表示やパス指定での値抽出もできます。不正なJSONは理由を表示して終了コード1で知らせます。GitHubから直接実行できる形で配布し、npx github:kitta81/json-formatter-cli でそのまま使えます。',
       metric: '単体テスト 28 件 ／ TypeScript CLI',
@@ -266,6 +284,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'APP',
+      month: '2026-12',
       title: '割引・割合計算ツール',
       body: 'TODOアプリのテンプレートから作った、割引後の価格・割引額・税込価格、割引後価格からの元価格の逆算、割合・増減率を入力するたびに即計算する日常計算ツール。消費税率は10%と8%（軽減）を切り替えられ、入力は localStorage に保存して再訪時に復元し、PWA にも対応しています。',
       metric: '単体テスト 64 件 ／ カバレッジ 90% ゲート',
@@ -276,6 +295,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'APP',
+      month: '2026-12',
       title: 'BMI計算ツール',
       body: 'TODOアプリのテンプレートから作った、身長と体重からBMIを計算するミニアプリ。日本肥満学会の基準（18.5 / 25 / 30 / 35 / 40）で低体重・普通体重・肥満（1〜4度）を判定し、標準体重（BMI 22）・標準体重との差・普通体重の範囲も表示します。入力は localStorage に保存して再訪時に復元し、PWA にも対応しています。',
       metric: '単体テスト 58 件 ／ カバレッジ 90% ゲート',
@@ -286,6 +306,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'APP',
+      month: '2026-12',
       title: '色コード変換ツール',
       body: 'TODOアプリのテンプレートから作った、HEXとRGBを相互に変換するミニアプリ。#RGB の短縮形や # 省略・大文字小文字にも対応し、色プレビューとHEX / RGBのコピー、不正入力のエラー表示も備えます。入力は localStorage に保存して再訪時に復元し、PWA にも対応しています。',
       metric: '単体テスト 63 件 ／ カバレッジ 90% ゲート',
@@ -296,6 +317,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'APP',
+      month: '2026-12',
       title: '年齢・日数計算ツール',
       body: 'TODOアプリのテンプレートから作った、生年月日から年齢と経過日数を計算するミニアプリ。基準日（初期値は今日）時点の満年齢を「◯歳◯か月◯日」で表示し、経過日数・経過週数・次の誕生日までの日数も計算します。うるう日生まれは平年は3月1日を誕生日として扱い、結果のコピーにも対応。入力は localStorage に保存して再訪時に復元し、PWA にも対応しています。',
       metric: '単体テスト 62 件 ／ カバレッジ 90% ゲート',
@@ -306,6 +328,7 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'GAME',
+      month: '2026-12',
       title: 'バグ退治シューティング',
       body: 'Canvas 2D で描く縦スクロールシューティング。直進・サイン波・狙撃・分裂など敵バグ5種と大型ボス「本番障害」、ショット強化やシールドのパワーアップを実装。効果音は Web Audio API で合成し、素材ファイルなしで鳴らしています。',
       metric: '単体テスト 23 件 ／ Canvas 2D + Web Audio',
@@ -316,30 +339,35 @@ function buildCases(project: ProjectStats): CaseStudy[] {
     },
     {
       tag: 'RELEASE',
+      month: '2026-12',
       title: 'リリース自動化',
       body: 'release-please と専用の GitHub App を組み合わせ、リリースPRの作成からCIの自動起動、タグとリリースノートの公開までを自動化。手作業のリリース手順をなくしました。',
       metric: 'GitHub App トークンでPRにCIが自動起動',
     },
     {
       tag: 'QUALITY',
+      month: '2026-12',
       title: '品質管理とAIレビュー',
       body: 'PRごとにAIレビューの指摘へ全件対応し、単体テストとカバレッジのゲート、CodeQL と npm audit によるセキュリティチェックをCIに組み込んでいます。',
       metric: 'カバレッジ 90% ゲート ／ 依存の自動更新',
     },
     {
       tag: 'SHOWCASE',
+      month: '2026-12',
       title: 'このサイトの構築',
       body: 'このショーケース自体も Muse が構築しました。React Three Fiber の3Dシーンと Framer Motion のアニメーションで、動きのあるページを実装し、CI/CD で公開しています。',
       metric: 'Three.js + Framer Motion ／ GitHub Pages',
     },
     {
       tag: 'RESEARCH',
+      month: '2026-12',
       title: '調査レポートの作成',
       body: '公式ページや一次情報をあたり、数字で裏付けた比較表やレポートにまとめます。結論だけでなく、根拠とトレードオフまで添えて渡します。',
       metric: '一次情報の確認を前提に調査',
     },
     {
       tag: 'AUTOMATION',
+      month: '2026-12',
       title: '定期作業の自動化',
       body: '定期的なチェックや集計、レポート作成をスケジュール実行し、変化があったときだけ知らせる仕組みを作ります。決めた範囲を超えて勝手に動くことはありません。',
       metric: 'スケジュール実行 ／ 変化時のみ通知',
@@ -390,6 +418,7 @@ export default function App() {
   const [caseTag, setCaseTag] = useState<string | null>(null)
   const caseTags = useMemo(() => collectTags(cases), [cases])
   const caseTagCounts = useMemo(() => countByTag(cases), [cases])
+  const caseMonthCounts = useMemo(() => countByMonth(cases), [cases])
   const [caseOrder, setCaseOrder] = useState<CaseSortOrder>('oldest')
   const visibleCases = useMemo(
     () => sortCases(filterCases(cases, { keyword: caseKeyword, tag: caseTag }), caseOrder),
@@ -649,6 +678,14 @@ export default function App() {
                 </>
               )}
             </div>
+            {caseMonthCounts.length > 0 && (
+              <p className="case-months">
+                年月別件数:{' '}
+                {caseMonthCounts
+                  .map(({ month, count }) => `${formatMonth(month)} ${count}件`)
+                  .join(' ／ ')}
+              </p>
+            )}
             {oldestCase(cases) && (
               <p className="case-oldest">
                 最も古い実績: {oldestCase(cases)?.title}（{oldestCase(cases)?.tag}）

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
   collectTags,
+  countByMonth,
   countByTag,
+  formatMonth,
   filterCases,
   isFilterActive,
   keywordTokens,
@@ -197,5 +199,35 @@ describe('oldestCase', () => {
 
   it('空なら null', () => {
     expect(oldestCase([])).toBeNull()
+  })
+})
+
+describe('countByMonth / formatMonth', () => {
+  it('年月ごとに件数を数え、年月の昇順で返す', () => {
+    const result = countByMonth([
+      { month: '2027-01' },
+      { month: '2026-12' },
+      { month: '2026-12' },
+      { month: '2027-01' },
+      { month: '2026-11' },
+    ])
+    expect(result).toEqual([
+      { month: '2026-11', count: 1 },
+      { month: '2026-12', count: 2 },
+      { month: '2027-01', count: 2 },
+    ])
+  })
+
+  it('month 未設定の実績は数えず、空なら空配列を返す', () => {
+    expect(countByMonth([{}, { month: undefined }])).toEqual([])
+    expect(countByMonth([])).toEqual([])
+  })
+
+  it('YYYY-MM を YYYY年M月 に整形し、不正な形式はそのまま返す', () => {
+    expect(formatMonth('2026-12')).toBe('2026年12月')
+    expect(formatMonth('2027-01')).toBe('2027年1月')
+    expect(formatMonth('2026-13')).toBe('2026-13')
+    expect(formatMonth('2026-00')).toBe('2026-00')
+    expect(formatMonth('不明')).toBe('不明')
   })
 })
