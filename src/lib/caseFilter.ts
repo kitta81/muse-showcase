@@ -86,11 +86,14 @@ export interface TagShare {
  */
 export function tagShares(cases: CaseFilterable[]): TagShare[] {
   if (cases.length === 0) return []
+  // countByTag の Map は挿入順（タグの出現順）を保持する
   const counts = countByTag(cases)
-  return collectTags(cases).map((tag) => {
-    const count = counts.get(tag) ?? 0
-    return { tag, count, percent: Number(((count / cases.length) * 100).toFixed(1)) }
-  })
+  const total = cases.length
+  return [...counts].map(([tag, count]) => ({
+    tag,
+    count,
+    percent: Number(((count / total) * 100).toFixed(1)),
+  }))
 }
 
 /** 絞り込み条件が初期状態（キーワードなし・全タグ）かどうか。 */
