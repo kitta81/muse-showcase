@@ -73,6 +73,26 @@ export function countByTag(cases: CaseFilterable[]): Map<string, number> {
   return counts
 }
 
+export interface TagShare {
+  tag: string
+  count: number
+  /** 全体に占める割合（%）。小数第1位まで丸める。 */
+  percent: number
+}
+
+/**
+ * タグ（カテゴリ）ごとの件数と全体に占める割合を、タグの出現順で返す。
+ * 空なら空配列。割合の合計は丸めのため100%ちょうどにならないことがある。
+ */
+export function tagShares(cases: CaseFilterable[]): TagShare[] {
+  if (cases.length === 0) return []
+  const counts = countByTag(cases)
+  return collectTags(cases).map((tag) => {
+    const count = counts.get(tag) ?? 0
+    return { tag, count, percent: Number(((count / cases.length) * 100).toFixed(1)) }
+  })
+}
+
 /** 絞り込み条件が初期状態（キーワードなし・全タグ）かどうか。 */
 export function isFilterActive(filter: CaseFilter): boolean {
   return keywordTokens(filter.keyword).length > 0 || filter.tag !== null

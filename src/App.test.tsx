@@ -204,6 +204,13 @@ describe('App', () => {
     expect(caseTitles()[0]).toBe('TODOアプリ開発')
   })
 
+  it('実績のカテゴリ別割合が表示される', () => {
+    render(<App />)
+    // 全25件中 APP 13件 = 52%、CLI 2件 = 8%
+    expect(screen.getByText(/カテゴリ別割合:.*APP 13件（52%）/)).toBeInTheDocument()
+    expect(screen.getByText(/CLI 2件（8%）/)).toBeInTheDocument()
+  })
+
   it('実績の年月別件数が表示される', () => {
     render(<App />)
     expect(screen.getByText(/年月別件数: 2026年12月 \d+件/)).toBeInTheDocument()
