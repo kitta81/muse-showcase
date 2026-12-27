@@ -9,6 +9,7 @@ import type { ProjectStats } from './lib/projectStats'
 import {
   collectTags,
   countByMonth,
+  countPublishedApps,
   countByTag,
   formatCaseTitles,
   formatMonth,
@@ -111,12 +112,12 @@ const capabilities = [
   },
 ]
 
-function buildStats(project: ProjectStats) {
+function buildStats(project: ProjectStats, publishedApps: number) {
   return [
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 21, suffix: ' つ', label: '公開中の自作アプリ' },
+    { to: publishedApps, suffix: ' つ', label: '公開中の自作アプリ' },
   ]
 }
 
@@ -340,6 +341,17 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       ],
     },
     {
+      tag: 'APP',
+      month: '2026-12',
+      title: 'サイコロツール',
+      body: 'TODOアプリのテンプレートから作った、個数と面数を選んで振るサイコロツール。出目の一覧と合計に加え、平均・最大・最小も表示し、直近10回の履歴と結果のコピーにも対応します。設定は localStorage に保存して再訪時に復元し、PWA にも対応しています。',
+      metric: '単体テスト 68 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/dice-roller/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/dice-roller' },
+      ],
+    },
+    {
       tag: 'GAME',
       month: '2026-12',
       title: 'バグ退治シューティング',
@@ -423,8 +435,8 @@ function Wave({ fill, flip = false }: { fill: string; flip?: boolean }) {
 export default function App() {
   const isMobile = useIsMobile()
   const project = useProjectStats()
-  const stats = buildStats(project)
   const cases = useMemo(() => buildCases(project), [project])
+  const stats = buildStats(project, countPublishedApps(cases))
   const marquee = [...marqueeWords, ...marqueeWords]
 
   const [caseKeyword, setCaseKeyword] = useState('')

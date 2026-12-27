@@ -162,3 +162,16 @@ export function formatMonth(month: string): string {
 export function formatCaseTitles(cases: { title: string }[]): string {
   return cases.map((caseStudy) => caseStudy.title).join('\n')
 }
+
+/**
+ * 公開中の自作アプリ数を数える。公開先リンクを持つ実績に加え、
+ * リンクを持たないこのサイト自体（SHOWCASE）も1件として数える。
+ * リンクのないその他の実績（RELEASE / QUALITY 等）は数えない。
+ */
+export function countPublishedApps(
+  cases: { tag: string; links?: unknown[] }[],
+): number {
+  return cases.filter(
+    (caseStudy) => caseStudy.links !== undefined || caseStudy.tag === 'SHOWCASE',
+  ).length
+}

@@ -3,6 +3,7 @@ import {
   collectTags,
   countByMonth,
   countByTag,
+  countPublishedApps,
   formatMonth,
   filterCases,
   formatCaseTitles,
@@ -271,5 +272,23 @@ describe('tagShares', () => {
 
   it('空なら空配列を返す', () => {
     expect(tagShares([])).toEqual([])
+  })
+})
+
+describe('countPublishedApps', () => {
+  it('リンクを持つ実績とSHOWCASEを数え、リンクのないその他は数えない', () => {
+    expect(
+      countPublishedApps([
+        { tag: 'APP', links: [{ label: 'サイトを開く', href: 'https://example.com/' }] },
+        { tag: 'CLI', links: [{ label: 'リポジトリ', href: 'https://example.com/repo' }] },
+        { tag: 'SHOWCASE' },
+        { tag: 'RELEASE' },
+        { tag: 'QUALITY' },
+      ]),
+    ).toBe(3)
+  })
+
+  it('空なら0を返す', () => {
+    expect(countPublishedApps([])).toBe(0)
   })
 })

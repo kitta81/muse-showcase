@@ -62,6 +62,7 @@ describe('App', () => {
       '色コード変換ツール',
       '年齢・日数計算ツール',
       '割り勘計算ツール',
+      'サイコロツール',
       'バグ退治シューティング',
       'リリース自動化',
       '品質管理とAIレビュー',
@@ -115,6 +116,8 @@ describe('App', () => {
     expect(hrefs).toContain('https://github.com/kitta81/age-calculator')
     expect(hrefs).toContain('https://kitta81.github.io/bill-splitter/')
     expect(hrefs).toContain('https://github.com/kitta81/bill-splitter')
+    expect(hrefs).toContain('https://kitta81.github.io/dice-roller/')
+    expect(hrefs).toContain('https://github.com/kitta81/dice-roller')
   })
 
   it('実績の数字は取得できない場合フォールバック値で表示される', () => {
@@ -126,13 +129,13 @@ describe('App', () => {
 
   it('実績をキーワードで絞り込める', () => {
     render(<App />)
-    expect(screen.getByText(/全25件中 25件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全26件中 26件を表示/)).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText('実績をキーワードで検索'), {
       target: { value: 'おみくじ' },
     })
     expect(screen.getByRole('heading', { name: 'おみくじ' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'ストップウォッチ' })).not.toBeInTheDocument()
-    expect(screen.getByText(/全25件中 1件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全26件中 1件を表示/)).toBeInTheDocument()
   })
 
   it('実績をタグで絞り込める', () => {
@@ -140,7 +143,7 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'GAME (1)' }))
     expect(screen.getByRole('heading', { name: 'バグ退治シューティング' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'おみくじ' })).not.toBeInTheDocument()
-    expect(screen.getByText(/全25件中 1件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全26件中 1件を表示/)).toBeInTheDocument()
   })
 
   it('最も古い実績が表示される', () => {
@@ -155,8 +158,8 @@ describe('App', () => {
 
   it('タグボタンにカテゴリ別件数が表示される', () => {
     render(<App />)
-    expect(screen.getByRole('button', { name: 'すべて (25)' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'APP (13)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'すべて (26)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'APP (14)' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'GAME (1)' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'CLI (2)' })).toBeInTheDocument()
   })
@@ -167,9 +170,9 @@ describe('App', () => {
       target: { value: '存在しない言葉xyz' },
     })
     expect(screen.getByText(/条件に合う実績がありません/)).toBeInTheDocument()
-    expect(screen.getByText(/全25件中 0件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全26件中 0件を表示/)).toBeInTheDocument()
     fireEvent.click(screen.getAllByRole('button', { name: '絞り込みをリセット' })[0])
-    expect(screen.getByText(/全25件中 25件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全26件中 26件を表示/)).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'おみくじ' })).toBeInTheDocument()
   })
 
@@ -177,10 +180,10 @@ describe('App', () => {
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: 'ランダムに1件表示' }))
     expect(screen.getByText(/ランダム表示中:/)).toBeInTheDocument()
-    expect(screen.getByText(/全25件中 1件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全26件中 1件を表示/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'ランダム表示を解除' }))
     expect(screen.queryByText(/ランダム表示中:/)).not.toBeInTheDocument()
-    expect(screen.getByText(/全25件中 25件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全26件中 26件を表示/)).toBeInTheDocument()
   })
 
   it('絞り込み結果が0件のときランダム表示ボタンは押せない', () => {
@@ -206,9 +209,9 @@ describe('App', () => {
 
   it('実績のカテゴリ別割合が表示される', () => {
     render(<App />)
-    // 全25件中 APP 13件 = 52%、CLI 2件 = 8%
-    expect(screen.getByText(/カテゴリ別割合:.*APP 13件（52%）/)).toBeInTheDocument()
-    expect(screen.getByText(/CLI 2件（8%）/)).toBeInTheDocument()
+    // 全26件中 APP 14件 = 53.8%、CLI 2件 = 7.7%
+    expect(screen.getByText(/カテゴリ別割合:.*APP 14件（53.8%）/)).toBeInTheDocument()
+    expect(screen.getByText(/CLI 2件（7.7%）/)).toBeInTheDocument()
   })
 
   it('実績の年月別件数が表示される', () => {
