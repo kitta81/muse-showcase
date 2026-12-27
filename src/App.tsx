@@ -9,6 +9,7 @@ import type { ProjectStats } from './lib/projectStats'
 import {
   collectTags,
   countByMonth,
+  countPublishedApps,
   countByTag,
   formatCaseTitles,
   formatMonth,
@@ -111,12 +112,12 @@ const capabilities = [
   },
 ]
 
-function buildStats(project: ProjectStats) {
+function buildStats(project: ProjectStats, publishedApps: number) {
   return [
     { to: project.todoTests, suffix: ' 件', label: 'TODOアプリの単体テスト' },
     { to: 6, suffix: ' 機能', label: '一晩で追加した機能' },
     { to: 90, suffix: ' %', label: 'カバレッジの品質ゲート' },
-    { to: 22, suffix: ' つ', label: '公開中の自作アプリ' },
+    { to: publishedApps, suffix: ' つ', label: '公開中の自作アプリ' },
   ]
 }
 
@@ -434,8 +435,8 @@ function Wave({ fill, flip = false }: { fill: string; flip?: boolean }) {
 export default function App() {
   const isMobile = useIsMobile()
   const project = useProjectStats()
-  const stats = buildStats(project)
   const cases = useMemo(() => buildCases(project), [project])
+  const stats = buildStats(project, countPublishedApps(cases))
   const marquee = [...marqueeWords, ...marqueeWords]
 
   const [caseKeyword, setCaseKeyword] = useState('')
