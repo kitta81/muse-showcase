@@ -12,6 +12,7 @@ import {
   oldestCase,
   pickRandomCase,
   sortCases,
+  tagShares,
   type CaseFilterable,
 } from './caseFilter'
 
@@ -242,5 +243,33 @@ describe('formatCaseTitles', () => {
 
   it('空なら空文字を返す', () => {
     expect(formatCaseTitles([])).toBe('')
+  })
+})
+
+describe('tagShares', () => {
+  it('タグごとの件数と全体に占める割合を出現順で返す', () => {
+    const result = tagShares([
+      { tag: 'APP', title: 'a', body: '', metric: '' },
+      { tag: 'APP', title: 'b', body: '', metric: '' },
+      { tag: 'CLI', title: 'c', body: '', metric: '' },
+      { tag: 'APP', title: 'd', body: '', metric: '' },
+    ])
+    expect(result).toEqual([
+      { tag: 'APP', count: 3, percent: 75 },
+      { tag: 'CLI', count: 1, percent: 25 },
+    ])
+  })
+
+  it('割合は小数第1位まで丸める', () => {
+    const result = tagShares([
+      { tag: 'APP', title: 'a', body: '', metric: '' },
+      { tag: 'CLI', title: 'b', body: '', metric: '' },
+      { tag: 'GAME', title: 'c', body: '', metric: '' },
+    ])
+    expect(result.map((s) => s.percent)).toEqual([33.3, 33.3, 33.3])
+  })
+
+  it('空なら空配列を返す', () => {
+    expect(tagShares([])).toEqual([])
   })
 })

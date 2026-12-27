@@ -17,6 +17,7 @@ import {
   oldestCase,
   pickRandomCase,
   sortCases,
+  tagShares,
   type CaseSortOrder,
 } from './lib/caseFilter'
 import { formatLastUpdated } from './lib/lastUpdated'
@@ -431,6 +432,7 @@ export default function App() {
   const caseTags = useMemo(() => collectTags(cases), [cases])
   const caseTagCounts = useMemo(() => countByTag(cases), [cases])
   const caseMonthCounts = useMemo(() => countByMonth(cases), [cases])
+  const caseTagShares = useMemo(() => tagShares(cases), [cases])
   const [caseOrder, setCaseOrder] = useState<CaseSortOrder>('oldest')
   const visibleCases = useMemo(
     () => sortCases(filterCases(cases, { keyword: caseKeyword, tag: caseTag }), caseOrder),
@@ -715,6 +717,14 @@ export default function App() {
                 年月別件数:{' '}
                 {caseMonthCounts
                   .map(({ month, count }) => `${formatMonth(month)} ${count}件`)
+                  .join(' ／ ')}
+              </p>
+            )}
+            {caseTagShares.length > 0 && (
+              <p className="case-months">
+                カテゴリ別割合:{' '}
+                {caseTagShares
+                  .map(({ tag, count, percent }) => `${tag} ${count}件（${percent}%）`)
                   .join(' ／ ')}
               </p>
             )}
