@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  averageIntervalDays,
   collectTags,
   countByMonth,
   countByTag,
@@ -328,5 +329,43 @@ describe('latestCasesByTag', () => {
 
   it('空なら空配列を返す', () => {
     expect(latestCasesByTag([])).toEqual([])
+  })
+})
+
+describe('averageIntervalDays', () => {
+  it('年月を各月1日として平均間隔（日数）を返す', () => {
+    // 2026-11-01 から 2027-01-01 は61日、3件なので間隔は2つで平均30.5日
+    expect(
+      averageIntervalDays([{ month: '2026-11' }, { month: '2026-12' }, { month: '2027-01' }]),
+    ).toBe(30.5)
+  })
+
+  it('同じ年月だけなら0日', () => {
+    expect(averageIntervalDays([{ month: '2026-12' }, { month: '2026-12' }])).toBe(0)
+  })
+
+  it('登録順によらず最も古い年月と最も新しい年月で計算する', () => {
+    expect(averageIntervalDays([{ month: '2027-01' }, { month: '2026-12' }])).toBe(31)
+  })
+
+  it('month未設定・形式不正は除外し、有効件数が2件未満ならnull', () => {
+    expect(averageIntervalDays([])).toBeNull()
+    expect(averageIntervalDays([{ month: '2026-12' }])).toBeNull()
+    expect(averageIntervalDays([{}, { month: '2026-13' }, { month: '不明' }])).toBeNull()
+    expect(
+      averageIntervalDays([{ month: '2026-12' }, { month: '2027-01' }, { month: '2026-00' }]),
+    ).toBe(31)
+  })
+
+  it('小数第1位まで丸める', () => {
+    // 2026-12-01 から 2027-01-01 は31日、4件で割ると約10.333日
+    expect(
+      averageIntervalDays([
+        { month: '2026-12' },
+        { month: '2026-12' },
+        { month: '2026-12' },
+        { month: '2027-01' },
+      ]),
+    ).toBe(10.3)
   })
 })

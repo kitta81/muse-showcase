@@ -240,6 +240,14 @@ describe('App', () => {
     expect(screen.getByText(/年月別件数: 2026年12月 \d+件/)).toBeInTheDocument()
   })
 
+  it('実績の平均間隔日数が表示される', () => {
+    render(<App />)
+    // 全実績が2026年12月のため、年月を各月1日として計算すると0.0日
+    expect(
+      screen.getByText(/実績の平均間隔: 0\.0日（年月を各月1日として計算）/),
+    ).toBeInTheDocument()
+  })
+
   it('表示中の実績タイトル一覧をコピーできる', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     vi.stubGlobal('navigator', {
