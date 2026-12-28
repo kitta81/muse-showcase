@@ -156,6 +156,26 @@ export function countByMonth(
     .map(([month, count]) => ({ month, count }))
 }
 
+/**
+ * 実績同士の平均間隔（日数）を返す。
+ * 実績データは年月（'YYYY-MM'）までしか持たないため、各年月をその月の1日（UTC）として扱う。
+ * 平均間隔 =（最も新しい年月の1日 − 最も古い年月の1日）の日数 ÷（有効件数 − 1）。
+ * 同じ年月の実績同士の間隔は0日として数える。
+ * month 未設定・形式不正の実績は除外し、有効件数が2件未満なら null。
+ * 小数第1位まで丸める。
+ */
+export function averageIntervalDays(cases: { month?: string }[]): number | null {
+  const times: number[] = []
+  for (const caseStudy of cases) {
+    const match = caseStudy.month?.match(/^(\d{4})-(0[1-9]|1[0-2])$/)
+    if (!match) continue
+    times.push(Date.UTC(Number(match[1]), Number(match[2]) - 1, 1))
+  }
+  if (times.length < 2) return null
+  const spanDays = (Math.max(...times) - Math.min(...times)) / (24 * 60 * 60 * 1000)
+  return Number((spanDays / (times.length - 1)).toFixed(1))
+}
+
 /** 'YYYY-MM' を「YYYY年M月」表示に整形する。形式が不正ならそのまま返す。 */
 export function formatMonth(month: string): string {
   const match = month.match(/^(\d{4})-(0[1-9]|1[0-2])$/)
