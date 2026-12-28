@@ -541,7 +541,9 @@ section.block {
   cursor: not-allowed;
 }
 
-.case-months {
+.case-months,
+.case-oldest,
+.case-newest {
   color: var(--muted);
   font-size: 0.88rem;
 }

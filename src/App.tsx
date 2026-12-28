@@ -758,7 +758,7 @@ export default function App() {
               </p>
             )}
             {newestCase(cases) && (
-              <p className="case-oldest">
+              <p className="case-newest">
                 最も新しい実績: {newestCase(cases)?.title}（{newestCase(cases)?.tag}）
               </p>
             )}
