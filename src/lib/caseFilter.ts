@@ -165,15 +165,20 @@ export function countByMonth(
  * 小数第1位まで丸める。
  */
 export function averageIntervalDays(cases: { month?: string }[]): number | null {
-  const times: number[] = []
+  let count = 0
+  let min = Number.POSITIVE_INFINITY
+  let max = Number.NEGATIVE_INFINITY
   for (const caseStudy of cases) {
     const match = caseStudy.month?.match(/^(\d{4})-(0[1-9]|1[0-2])$/)
     if (!match) continue
-    times.push(Date.UTC(Number(match[1]), Number(match[2]) - 1, 1))
+    const time = Date.UTC(Number(match[1]), Number(match[2]) - 1, 1)
+    count += 1
+    if (time < min) min = time
+    if (time > max) max = time
   }
-  if (times.length < 2) return null
-  const spanDays = (Math.max(...times) - Math.min(...times)) / (24 * 60 * 60 * 1000)
-  return Number((spanDays / (times.length - 1)).toFixed(1))
+  if (count < 2) return null
+  const spanDays = (max - min) / (24 * 60 * 60 * 1000)
+  return Number((spanDays / (count - 1)).toFixed(1))
 }
 
 /** 'YYYY-MM' を「YYYY年M月」表示に整形する。形式が不正ならそのまま返す。 */
