@@ -15,6 +15,7 @@ import {
   formatMonth,
   filterCases,
   isFilterActive,
+  newestCase,
   oldestCase,
   pickRandomCase,
   sortCases,
@@ -349,6 +350,17 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       links: [
         { label: 'サイトを開く', href: 'https://kitta81.github.io/dice-roller/' },
         { label: 'リポジトリ', href: 'https://github.com/kitta81/dice-roller' },
+      ],
+    },
+    {
+      tag: 'APP',
+      month: '2026-12',
+      title: '和暦・西暦変換ツール',
+      body: 'TODOアプリのテンプレートから作った、西暦と和暦（明治〜令和）を相互変換するミニアプリ。改元の境界年（1912・1926・1989・2019年）は両方の元号で表示し、1年は「元年」と表示します。結果のコピーにも対応し、入力は localStorage に保存して再訪時に復元、PWA にも対応しています。',
+      metric: '単体テスト 81 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/wareki-converter/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/wareki-converter' },
       ],
     },
     {
@@ -743,6 +755,11 @@ export default function App() {
             {oldestCase(cases) && (
               <p className="case-oldest">
                 最も古い実績: {oldestCase(cases)?.title}（{oldestCase(cases)?.tag}）
+              </p>
+            )}
+            {newestCase(cases) && (
+              <p className="case-oldest">
+                最も新しい実績: {newestCase(cases)?.title}（{newestCase(cases)?.tag}）
               </p>
             )}
             <div className="case-copy">
