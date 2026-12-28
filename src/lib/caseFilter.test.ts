@@ -8,6 +8,7 @@ import {
   filterCases,
   formatCaseTitles,
   isFilterActive,
+  latestCasesByTag,
   keywordTokens,
   newestCase,
   normalizeText,
@@ -300,5 +301,32 @@ describe('newestCase', () => {
   })
   it('空なら null', () => {
     expect(newestCase([])).toBeNull()
+  })
+})
+
+describe('latestCasesByTag', () => {
+  it('カテゴリごとに登録順で最後に現れる実績をタグ出現順で返す', () => {
+    const result = latestCasesByTag(cases)
+    expect(result.map(({ tag, caseStudy }) => [tag, caseStudy.title])).toEqual([
+      ['APP', 'パスワード生成器'],
+      ['GAME', 'バグ退治シューティング'],
+      ['ART', '光の森'],
+    ])
+  })
+
+  it('後ろに現れたカテゴリでも出現順は最初の出現位置で決まる', () => {
+    const result = latestCasesByTag([
+      { tag: 'APP', title: 'a', body: '', metric: '' },
+      { tag: 'CLI', title: 'b', body: '', metric: '' },
+      { tag: 'APP', title: 'c', body: '', metric: '' },
+    ])
+    expect(result.map(({ tag, caseStudy }) => [tag, caseStudy.title])).toEqual([
+      ['APP', 'c'],
+      ['CLI', 'b'],
+    ])
+  })
+
+  it('空なら空配列を返す', () => {
+    expect(latestCasesByTag([])).toEqual([])
   })
 })

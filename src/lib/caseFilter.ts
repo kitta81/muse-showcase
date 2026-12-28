@@ -173,6 +173,28 @@ export function formatCaseTitles(cases: { title: string }[]): string {
  * リンクを持たないこのサイト自体（SHOWCASE）も1件として数える。
  * リンクのないその他の実績（RELEASE / QUALITY 等）は数えない。
  */
+export interface LatestCaseByTag<T> {
+  tag: string
+  caseStudy: T
+}
+
+/**
+ * カテゴリ（タグ）ごとの最新実績を、タグの出現順で返す。
+ * 最新とは登録順の末尾側で、そのカテゴリに最後に現れる実績を指す。
+ * 空なら空配列。
+ */
+export function latestCasesByTag<T extends { tag: string }>(
+  cases: T[],
+): LatestCaseByTag<T>[] {
+  const order: string[] = []
+  const latest = new Map<string, T>()
+  for (const caseStudy of cases) {
+    if (!latest.has(caseStudy.tag)) order.push(caseStudy.tag)
+    latest.set(caseStudy.tag, caseStudy)
+  }
+  return order.map((tag) => ({ tag, caseStudy: latest.get(tag) as T }))
+}
+
 export function countPublishedApps(
   cases: { tag: string; links?: unknown[] }[],
 ): number {
