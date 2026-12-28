@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  averageCasesPerTag,
   averageIntervalDays,
   collectTags,
   countByMonth,
@@ -367,5 +368,26 @@ describe('averageIntervalDays', () => {
         { month: '2027-01' },
       ]),
     ).toBe(10.3)
+  })
+})
+
+describe('averageCasesPerTag', () => {
+  it('実績総数をタグ種類数で割った平均を返す', () => {
+    // 4件・3種類（APP×2, GAME, ART）で約1.333 → 1.3
+    expect(averageCasesPerTag(cases)).toBe(1.3)
+  })
+
+  it('全件同じタグなら件数そのものになる', () => {
+    expect(
+      averageCasesPerTag([
+        { tag: 'APP', title: 'a', body: '', metric: '' },
+        { tag: 'APP', title: 'b', body: '', metric: '' },
+        { tag: 'APP', title: 'c', body: '', metric: '' },
+      ]),
+    ).toBe(3)
+  })
+
+  it('空ならnullを返す', () => {
+    expect(averageCasesPerTag([])).toBeNull()
   })
 })
