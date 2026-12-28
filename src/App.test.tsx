@@ -248,6 +248,12 @@ describe('App', () => {
     ).toBeInTheDocument()
   })
 
+  it('タグあたり平均実績数が表示される', () => {
+    render(<App />)
+    // 全28件／12種類 = 約2.333 → 2.3件
+    expect(screen.getByText(/タグあたり平均実績数: 2\.3件（全28件／12種類）/)).toBeInTheDocument()
+  })
+
   it('表示中の実績タイトル一覧をコピーできる', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     vi.stubGlobal('navigator', {

@@ -7,6 +7,7 @@ import VideoBand from './components/VideoBand'
 import { useIsMobile, useProjectStats } from './hooks'
 import type { ProjectStats } from './lib/projectStats'
 import {
+  averageCasesPerTag,
   averageIntervalDays,
   collectTags,
   countByMonth,
@@ -472,6 +473,7 @@ export default function App() {
   const caseTagShares = useMemo(() => tagShares(cases), [cases])
   const caseLatestByTag = useMemo(() => latestCasesByTag(cases), [cases])
   const caseAverageIntervalDays = useMemo(() => averageIntervalDays(cases), [cases])
+  const caseAveragePerTag = useMemo(() => averageCasesPerTag(cases), [cases])
   const [caseOrder, setCaseOrder] = useState<CaseSortOrder>('oldest')
   const visibleCases = useMemo(
     () => sortCases(filterCases(cases, { keyword: caseKeyword, tag: caseTag }), caseOrder),
@@ -773,6 +775,12 @@ export default function App() {
                 {caseLatestByTag
                   .map(({ tag, caseStudy }) => `${tag}: ${caseStudy.title}`)
                   .join(' ／ ')}
+              </p>
+            )}
+            {caseAveragePerTag !== null && (
+              <p className="case-months">
+                タグあたり平均実績数: {caseAveragePerTag.toFixed(1)}件（全{cases.length}件／
+                {caseTags.length}種類）
               </p>
             )}
             {caseAverageIntervalDays !== null && (

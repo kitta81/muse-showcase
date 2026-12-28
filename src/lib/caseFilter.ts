@@ -96,6 +96,16 @@ export function tagShares(cases: CaseFilterable[]): TagShare[] {
   }))
 }
 
+/**
+ * 1タグあたりの平均実績数（実績総数 ÷ タグ種類数）を返す。
+ * 実績1件のタグは単一文字列のため、1実績あたりのタグ個数ではなくこちらを平均として扱う。
+ * 空なら null。小数第1位まで丸める。
+ */
+export function averageCasesPerTag(cases: CaseFilterable[]): number | null {
+  if (cases.length === 0) return null
+  return Number((cases.length / collectTags(cases).length).toFixed(1))
+}
+
 /** 絞り込み条件が初期状態（キーワードなし・全タグ）かどうか。 */
 export function isFilterActive(filter: CaseFilter): boolean {
   return keywordTokens(filter.keyword).length > 0 || filter.tag !== null
