@@ -65,6 +65,7 @@ describe('App', () => {
       'サイコロツール',
       '和暦・西暦変換ツール',
       'ペース計算ツール',
+      '世界時計ツール',
       'バグ退治シューティング',
       'リリース自動化',
       '品質管理とAIレビュー',
@@ -124,6 +125,8 @@ describe('App', () => {
     expect(hrefs).toContain('https://github.com/kitta81/wareki-converter')
     expect(hrefs).toContain('https://kitta81.github.io/pace-calculator/')
     expect(hrefs).toContain('https://github.com/kitta81/pace-calculator')
+    expect(hrefs).toContain('https://kitta81.github.io/world-clock/')
+    expect(hrefs).toContain('https://github.com/kitta81/world-clock')
   })
 
   it('実績の数字は取得できない場合フォールバック値で表示される', () => {
@@ -135,13 +138,13 @@ describe('App', () => {
 
   it('実績をキーワードで絞り込める', () => {
     render(<App />)
-    expect(screen.getByText(/全28件中 28件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全29件中 29件を表示/)).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText('実績をキーワードで検索'), {
       target: { value: 'おみくじ' },
     })
     expect(screen.getByRole('heading', { name: 'おみくじ' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'ストップウォッチ' })).not.toBeInTheDocument()
-    expect(screen.getByText(/全28件中 1件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全29件中 1件を表示/)).toBeInTheDocument()
   })
 
   it('実績をタグで絞り込める', () => {
@@ -149,7 +152,7 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'GAME (1)' }))
     expect(screen.getByRole('heading', { name: 'バグ退治シューティング' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'おみくじ' })).not.toBeInTheDocument()
-    expect(screen.getByText(/全28件中 1件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全29件中 1件を表示/)).toBeInTheDocument()
   })
 
   it('最も古い実績が表示される', () => {
@@ -166,7 +169,7 @@ describe('App', () => {
     render(<App />)
     // 最新＝登録順でそのカテゴリに最後に現れる実績
     expect(
-      screen.getByText(/カテゴリ別最新実績:.*APP: ペース計算ツール/),
+      screen.getByText(/カテゴリ別最新実績:.*APP: 世界時計ツール/),
     ).toBeInTheDocument()
     expect(screen.getByText(/CLI: JSON整形・検証CLI/)).toBeInTheDocument()
     expect(screen.getByText(/AUTOMATION: 定期作業の自動化/)).toBeInTheDocument()
@@ -179,8 +182,8 @@ describe('App', () => {
 
   it('タグボタンにカテゴリ別件数が表示される', () => {
     render(<App />)
-    expect(screen.getByRole('button', { name: 'すべて (28)' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'APP (16)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'すべて (29)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'APP (17)' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'GAME (1)' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'CLI (2)' })).toBeInTheDocument()
   })
@@ -191,9 +194,9 @@ describe('App', () => {
       target: { value: '存在しない言葉xyz' },
     })
     expect(screen.getByText(/条件に合う実績がありません/)).toBeInTheDocument()
-    expect(screen.getByText(/全28件中 0件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全29件中 0件を表示/)).toBeInTheDocument()
     fireEvent.click(screen.getAllByRole('button', { name: '絞り込みをリセット' })[0])
-    expect(screen.getByText(/全28件中 28件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全29件中 29件を表示/)).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'おみくじ' })).toBeInTheDocument()
   })
 
@@ -201,10 +204,10 @@ describe('App', () => {
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: 'ランダムに1件表示' }))
     expect(screen.getByText(/ランダム表示中:/)).toBeInTheDocument()
-    expect(screen.getByText(/全28件中 1件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全29件中 1件を表示/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'ランダム表示を解除' }))
     expect(screen.queryByText(/ランダム表示中:/)).not.toBeInTheDocument()
-    expect(screen.getByText(/全28件中 28件を表示/)).toBeInTheDocument()
+    expect(screen.getByText(/全29件中 29件を表示/)).toBeInTheDocument()
   })
 
   it('絞り込み結果が0件のときランダム表示ボタンは押せない', () => {
@@ -230,9 +233,9 @@ describe('App', () => {
 
   it('実績のカテゴリ別割合が表示される', () => {
     render(<App />)
-    // 全28件中 APP 16件 = 57.1%、CLI 2件 = 7.1%
-    expect(screen.getByText(/カテゴリ別割合:.*APP 16件（57.1%）/)).toBeInTheDocument()
-    expect(screen.getByText(/CLI 2件（7.1%）/)).toBeInTheDocument()
+    // 全29件中 APP 17件 = 58.6%、CLI 2件 = 6.9%
+    expect(screen.getByText(/カテゴリ別割合:.*APP 17件（58.6%）/)).toBeInTheDocument()
+    expect(screen.getByText(/CLI 2件（6.9%）/)).toBeInTheDocument()
   })
 
   it('実績の年月別件数が表示される', () => {
@@ -250,8 +253,8 @@ describe('App', () => {
 
   it('タグあたり平均実績数が表示される', () => {
     render(<App />)
-    // 全28件／12種類 = 約2.333 → 2.3件
-    expect(screen.getByText(/タグあたり平均実績数: 2\.3件（全28件／12種類）/)).toBeInTheDocument()
+    // 全29件／12種類 = 約2.417 → 2.4件
+    expect(screen.getByText(/タグあたり平均実績数: 2\.4件（全29件／12種類）/)).toBeInTheDocument()
   })
 
   it('表示中の実績タイトル一覧をコピーできる', async () => {

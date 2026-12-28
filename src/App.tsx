@@ -378,6 +378,17 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       ],
     },
     {
+      tag: 'APP',
+      month: '2026-12',
+      title: '世界時計ツール',
+      body: 'TODOアプリのテンプレートから作った、主要都市の現在時刻を並べて表示するミニアプリ。東京・ロンドン・パリ・ニューヨークなど各都市の時刻・日付・曜日・UTCオフセットを1秒ごとに更新し、夏時間にも自動で追随します。都市の追加・削除と24時間／12時間表示の切替ができ、設定は localStorage に保存して再訪時に復元します。PWA にも対応しています。',
+      metric: '単体テスト 59 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/world-clock/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/world-clock' },
+      ],
+    },
+    {
       tag: 'GAME',
       month: '2026-12',
       title: 'バグ退治シューティング',
