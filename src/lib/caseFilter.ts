@@ -103,7 +103,8 @@ export function tagShares(cases: CaseFilterable[]): TagShare[] {
  */
 export function averageCasesPerTag(cases: CaseFilterable[]): number | null {
   if (cases.length === 0) return null
-  return Number((cases.length / collectTags(cases).length).toFixed(1))
+  const tagCount = new Set(cases.map((caseStudy) => caseStudy.tag)).size
+  return Number((cases.length / tagCount).toFixed(1))
 }
 
 /** 絞り込み条件が初期状態（キーワードなし・全タグ）かどうか。 */
