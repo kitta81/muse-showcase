@@ -9,6 +9,7 @@ import {
   formatCaseTitles,
   isFilterActive,
   keywordTokens,
+  newestCase,
   normalizeText,
   oldestCase,
   pickRandomCase,
@@ -290,5 +291,14 @@ describe('countPublishedApps', () => {
 
   it('空なら0を返す', () => {
     expect(countPublishedApps([])).toBe(0)
+  })
+})
+
+describe('newestCase', () => {
+  it('登録順の末尾を返す', () => {
+    expect(newestCase(cases)?.title).toBe(cases[cases.length - 1].title)
+  })
+  it('空なら null', () => {
+    expect(newestCase([])).toBeNull()
   })
 })

@@ -137,6 +137,11 @@ export function oldestCase<T>(cases: T[]): T | null {
   return cases.length === 0 ? null : cases[0]
 }
 
+/** 最も新しい実績（登録順の末尾）を返す。空なら null。 */
+export function newestCase<T>(cases: T[]): T | null {
+  return cases.length === 0 ? null : cases[cases.length - 1]
+}
+
 /** 年月（'YYYY-MM'）ごとの実績件数を、年月の昇順で返す。month 未設定の実績は数えない。 */
 export function countByMonth(
   cases: { month?: string }[],
