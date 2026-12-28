@@ -159,6 +159,16 @@ describe('App', () => {
     expect(screen.getByText(/最も新しい実績: 定期作業の自動化（AUTOMATION）/)).toBeInTheDocument()
   })
 
+  it('カテゴリ別最新実績が表示される', () => {
+    render(<App />)
+    // 最新＝登録順でそのカテゴリに最後に現れる実績
+    expect(
+      screen.getByText(/カテゴリ別最新実績:.*APP: 和暦・西暦変換ツール/),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/CLI: JSON整形・検証CLI/)).toBeInTheDocument()
+    expect(screen.getByText(/AUTOMATION: 定期作業の自動化/)).toBeInTheDocument()
+  })
+
   it('実績タグの種類数が表示される', () => {
     render(<App />)
     expect(screen.getByText(/タグは全12種類/)).toBeInTheDocument()

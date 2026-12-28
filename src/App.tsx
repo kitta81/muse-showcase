@@ -15,6 +15,7 @@ import {
   formatMonth,
   filterCases,
   isFilterActive,
+  latestCasesByTag,
   newestCase,
   oldestCase,
   pickRandomCase,
@@ -457,6 +458,7 @@ export default function App() {
   const caseTagCounts = useMemo(() => countByTag(cases), [cases])
   const caseMonthCounts = useMemo(() => countByMonth(cases), [cases])
   const caseTagShares = useMemo(() => tagShares(cases), [cases])
+  const caseLatestByTag = useMemo(() => latestCasesByTag(cases), [cases])
   const [caseOrder, setCaseOrder] = useState<CaseSortOrder>('oldest')
   const visibleCases = useMemo(
     () => sortCases(filterCases(cases, { keyword: caseKeyword, tag: caseTag }), caseOrder),
@@ -749,6 +751,14 @@ export default function App() {
                 カテゴリ別割合:{' '}
                 {caseTagShares
                   .map(({ tag, count, percent }) => `${tag} ${count}件（${percent}%）`)
+                  .join(' ／ ')}
+              </p>
+            )}
+            {caseLatestByTag.length > 0 && (
+              <p className="case-months">
+                カテゴリ別最新実績:{' '}
+                {caseLatestByTag
+                  .map(({ tag, caseStudy }) => `${tag}: ${caseStudy.title}`)
                   .join(' ／ ')}
               </p>
             )}
