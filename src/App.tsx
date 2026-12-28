@@ -365,6 +365,17 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       ],
     },
     {
+      tag: 'APP',
+      month: '2026-12',
+      title: 'ペース計算ツール',
+      body: 'TODOアプリのテンプレートから作った、距離（km）と時間（時・分・秒）から1kmあたりのペースと速度を入力のたびに即計算するミニアプリ。結果のコピーにも対応し、不正な入力ではエラーを表示します。入力は localStorage に保存して再訪時に復元し、PWA にも対応しています。',
+      metric: '単体テスト 65 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/pace-calculator/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/pace-calculator' },
+      ],
+    },
+    {
       tag: 'GAME',
       month: '2026-12',
       title: 'バグ退治シューティング',
