@@ -402,6 +402,17 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       ],
     },
     {
+      tag: 'APP',
+      month: '2026-12',
+      title: 'キッチンタイマーツール',
+      body: 'TODOアプリのテンプレートから作った、分・秒を指定してカウントダウンするミニアプリ。0分0秒〜99分59秒の範囲で指定でき、1・3・5・10・15分のプリセット、一時停止・再開・リセット、残り時間と経過割合の表示に対応します。終了時は画面表示と通知音（Web Audioで生成、オン・オフ切替可）で知らせ、設定は localStorage に保存して再訪時に復元します。PWA にも対応しています。',
+      metric: '単体テスト 63 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/kitchen-timer/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/kitchen-timer' },
+      ],
+    },
+    {
       tag: 'GAME',
       month: '2026-12',
       title: 'バグ退治シューティング',
