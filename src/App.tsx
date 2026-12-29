@@ -389,6 +389,17 @@ function buildCases(project: ProjectStats): CaseStudy[] {
       ],
     },
     {
+      tag: 'APP',
+      month: '2026-12',
+      title: '笑い男フィルター',
+      body: 'TODOアプリのテンプレートから作った、カメラ映像の顔をブラウザ内で検出し、検出した全ての顔に笑い男風ロゴ（自作描画）やアップロードしたGIF（アニメーション含む）を重ねるミニアプリ。映像もGIFもサーバーに送らず、GIFは保存しません。PWA にも対応しています。',
+      metric: '単体テスト 81 件 ／ カバレッジ 90% ゲート',
+      links: [
+        { label: 'サイトを開く', href: 'https://kitta81.github.io/laughing-man-filter/' },
+        { label: 'リポジトリ', href: 'https://github.com/kitta81/laughing-man-filter' },
+      ],
+    },
+    {
       tag: 'GAME',
       month: '2026-12',
       title: 'バグ退治シューティング',
