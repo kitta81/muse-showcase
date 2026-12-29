@@ -7,8 +7,10 @@ import VideoBand from './components/VideoBand'
 import { useIsMobile, useProjectStats } from './hooks'
 import type { ProjectStats } from './lib/projectStats'
 import {
+  averageCasesPerMonth,
   averageCasesPerTag,
   averageIntervalDays,
+  averageTitleLength,
   collectTags,
   countByMonth,
   countPublishedApps,
@@ -496,6 +498,8 @@ export default function App() {
   const caseLatestByTag = useMemo(() => latestCasesByTag(cases), [cases])
   const caseAverageIntervalDays = useMemo(() => averageIntervalDays(cases), [cases])
   const caseAveragePerTag = useMemo(() => averageCasesPerTag(cases), [cases])
+  const caseMonthlyAverage = useMemo(() => averageCasesPerMonth(cases), [cases])
+  const caseAverageTitleLength = useMemo(() => averageTitleLength(cases), [cases])
   const [caseOrder, setCaseOrder] = useState<CaseSortOrder>('oldest')
   const visibleCases = useMemo(
     () => sortCases(filterCases(cases, { keyword: caseKeyword, tag: caseTag }), caseOrder),
@@ -808,6 +812,18 @@ export default function App() {
             {caseAverageIntervalDays !== null && (
               <p className="case-months">
                 実績の平均間隔: {caseAverageIntervalDays.toFixed(1)}日（年月を各月1日として計算）
+              </p>
+            )}
+            {caseMonthlyAverage !== null && (
+              <p className="case-months">
+                実績の月平均件数: {caseMonthlyAverage.average.toFixed(1)}件（年月あり全
+                {caseMonthlyAverage.total}件／{caseMonthlyAverage.months}か月）
+              </p>
+            )}
+            {caseAverageTitleLength !== null && (
+              <p className="case-months">
+                実績タイトルの平均文字数: {caseAverageTitleLength.toFixed(1)}文字（全
+                {cases.length}件）
               </p>
             )}
             {oldestCase(cases) && (

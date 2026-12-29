@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
+  averageCasesPerMonth,
   averageCasesPerTag,
   averageIntervalDays,
+  averageTitleLength,
   collectTags,
   countByMonth,
   countByTag,
@@ -389,5 +391,60 @@ describe('averageCasesPerTag', () => {
 
   it('空ならnullを返す', () => {
     expect(averageCasesPerTag([])).toBeNull()
+  })
+})
+
+describe('averageCasesPerMonth', () => {
+  it('年月が有効な件数を年月の種類数で割った月平均を返す', () => {
+    // 4件・2か月（2026-12×3, 2027-01×1）で平均2.0件
+    expect(
+      averageCasesPerMonth([
+        { month: '2026-12' },
+        { month: '2026-12' },
+        { month: '2026-12' },
+        { month: '2027-01' },
+      ]),
+    ).toEqual({ average: 2, total: 4, months: 2 })
+  })
+
+  it('小数第1位まで丸める', () => {
+    // 4件・3か月で約1.333 → 1.3
+    expect(
+      averageCasesPerMonth([
+        { month: '2026-11' },
+        { month: '2026-12' },
+        { month: '2026-12' },
+        { month: '2027-01' },
+      ]),
+    ).toEqual({ average: 1.3, total: 4, months: 3 })
+  })
+
+  it('month未設定・形式不正は除外し、有効件数が0ならnull', () => {
+    expect(averageCasesPerMonth([])).toBeNull()
+    expect(averageCasesPerMonth([{}, { month: '2026-13' }, { month: '不明' }])).toBeNull()
+    expect(
+      averageCasesPerMonth([{ month: '2026-12' }, { month: '2026-00' }, {}]),
+    ).toEqual({ average: 1, total: 1, months: 1 })
+  })
+})
+
+describe('averageTitleLength', () => {
+  it('タイトルの平均文字数を返す', () => {
+    // 4文字・8文字・11文字の平均は約7.667 → 7.7
+    expect(
+      averageTitleLength([
+        { title: 'おみくじ' },
+        { title: 'パスワード生成器' },
+        { title: 'カウントダウンタイマー' },
+      ]),
+    ).toBe(7.7)
+  })
+
+  it('サロゲートペアは1文字として数える', () => {
+    expect(averageTitleLength([{ title: '𠮷野家' }, { title: '光の森' }])).toBe(3)
+  })
+
+  it('空ならnullを返す', () => {
+    expect(averageTitleLength([])).toBeNull()
   })
 })
