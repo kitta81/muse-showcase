@@ -256,7 +256,7 @@ describe('App', () => {
 
   it('タグあたり平均実績数が表示される', () => {
     render(<App />)
-    // 全30件／12種類 = 約2.417 → 2.4件
+    // 全30件／12種類 = 2.5件
     expect(screen.getByText(/タグあたり平均実績数: 2\.5件（全30件／12種類）/)).toBeInTheDocument()
   })
 
