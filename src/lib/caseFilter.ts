@@ -143,7 +143,13 @@ export function averageCasesPerMonth(cases: { month?: string }[]): MonthlyAverag
  */
 export function averageTitleLength(cases: { title: string }[]): number | null {
   if (cases.length === 0) return null
-  const total = cases.reduce((sum, caseStudy) => sum + Array.from(caseStudy.title).length, 0)
+  let total = 0
+  for (const caseStudy of cases) {
+    // for...of はコードポイント単位で回るため、サロゲートペアも1文字として数える
+    for (const _char of caseStudy.title) {
+      total += 1
+    }
+  }
   return Number((total / cases.length).toFixed(1))
 }
 
