@@ -107,6 +107,46 @@ export function averageCasesPerTag(cases: CaseFilterable[]): number | null {
   return Number((cases.length / tagCount).toFixed(1))
 }
 
+export interface MonthlyAverage {
+  /** 月平均件数。小数第1位まで丸める。 */
+  average: number
+  /** 年月が有効な実績の件数（分子）。 */
+  total: number
+  /** 年月の種類数（分母）。 */
+  months: number
+}
+
+/**
+ * 実績の月平均件数（年月が有効な実績件数 ÷ 年月の種類数）を返す。
+ * 実績のない月は分母に含めない（年月別件数の表示と同じ対象範囲）。
+ * month 未設定・形式不正の実績は除外し、有効件数が0なら null。
+ */
+export function averageCasesPerMonth(cases: { month?: string }[]): MonthlyAverage | null {
+  const months = new Set<string>()
+  let total = 0
+  for (const caseStudy of cases) {
+    if (!caseStudy.month || !/^\d{4}-(0[1-9]|1[0-2])$/.test(caseStudy.month)) continue
+    months.add(caseStudy.month)
+    total += 1
+  }
+  if (total === 0) return null
+  return {
+    average: Number((total / months.size).toFixed(1)),
+    total,
+    months: months.size,
+  }
+}
+
+/**
+ * 実績タイトルの平均文字数（コードポイント数）を返す。
+ * 空なら null。小数第1位まで丸める。
+ */
+export function averageTitleLength(cases: { title: string }[]): number | null {
+  if (cases.length === 0) return null
+  const total = cases.reduce((sum, caseStudy) => sum + Array.from(caseStudy.title).length, 0)
+  return Number((total / cases.length).toFixed(1))
+}
+
 /** 絞り込み条件が初期状態（キーワードなし・全タグ）かどうか。 */
 export function isFilterActive(filter: CaseFilter): boolean {
   return keywordTokens(filter.keyword).length > 0 || filter.tag !== null

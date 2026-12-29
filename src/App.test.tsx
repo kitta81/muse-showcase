@@ -260,6 +260,22 @@ describe('App', () => {
     expect(screen.getByText(/タグあたり平均実績数: 2\.5件（全30件／12種類）/)).toBeInTheDocument()
   })
 
+  it('実績の月平均件数が表示される', () => {
+    render(<App />)
+    // 全30件が2026年12月のため、年月あり全30件／1か月 = 30.0件
+    expect(
+      screen.getByText(/実績の月平均件数: 30\.0件（年月あり全30件／1か月）/),
+    ).toBeInTheDocument()
+  })
+
+  it('実績タイトルの平均文字数が表示される', () => {
+    render(<App />)
+    // 全30件のタイトル合計265文字／30件 = 約8.833 → 8.8文字
+    expect(
+      screen.getByText(/実績タイトルの平均文字数: 8\.8文字（全30件）/),
+    ).toBeInTheDocument()
+  })
+
   it('表示中の実績タイトル一覧をコピーできる', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     vi.stubGlobal('navigator', {
